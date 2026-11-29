@@ -8,7 +8,7 @@ const projectData = {
     visualizer: {
         title: "Visualizer",
         subtitle: "Web App",
-        role: "Founder / Mobile Developer / Web Developer / UI/UX Designer",
+        role: "Creator / Mobile Developer / Web Developer / UI/UX Designer",
         timeline: "October 21, 2024 → Present",
         tools: "API, CSS, Figma, Github, HTML, JS, Swift, Xcode",
         link: "https://visualizerwebsite.com",
@@ -21,7 +21,7 @@ const projectData = {
     coralgala: {
         title: "Coral Gala",
         subtitle: "Web App",
-        role: "Founder / Web Developer / UI/UX Designer",
+        role: "Web Developer / UI/UX Designer",
         timeline: "June 23, 2025 → Present",
         tools: "API, CSS, Figma, Github, HTML, JS, Xcode",
         link: "https://coralgala.live",
@@ -34,7 +34,7 @@ const projectData = {
     oldyorktimes: {
         title: "The Pulp",
         subtitle: "Publication Website",
-        role: "Web Developer / UI/UX Designer",
+        role: "Founder / UI/UX Designer / Web Developer",
         timeline: "June 10, 2024 → September 28, 2025",
         tools: "CSS, HTML, JS, Webflow",
         link: "https://oldyorktimes.com",
@@ -122,7 +122,7 @@ const projectData = {
     familyduel: {
         title: "Family Duel",
         subtitle: "Apple TV Game",
-        role: "Founder / Game Designer / tvOS Developer",
+        role: "Game Designer / tvOS Developer",
         timeline: "April 2026 → Present",
         tools: "Swift, SwiftUI, tvOS, GameController, Multipeer Connectivity, Xcode, Figma",
         page: "projects/familyduel.html",
@@ -134,7 +134,7 @@ const projectData = {
     joyride: {
         title: "Joy Ride",
         subtitle: "iOS Game",
-        role: "Founder / Game Designer / iOS Developer",
+        role: "Game Designer / iOS Developer",
         timeline: "September 2026 → Present",
         tools: "Swift, SwiftUI, Xcode, Figma (planned)",
         page: "projects/joyride.html",
@@ -146,7 +146,7 @@ const projectData = {
     sphererun: {
         title: "SphereRun",
         subtitle: "iOS Game",
-        role: "Founder / Game Designer / iOS Developer",
+        role: "Game Designer / iOS Developer",
         timeline: "July 2026 → Present",
         tools: "Swift, SwiftUI, SceneKit, CoreMotion, GameKit, Xcode",
         page: "projects/sphererun.html",
@@ -298,7 +298,7 @@ const projectData = {
     arfilter: {
         title: "AR Filter Games",
         subtitle: "AR Design",
-        role: "Founder / UI/UX Designer / Web Developer",
+        role: "UI/UX Designer / Web Developer",
         timeline: "June 16, 2025 → September 26, 2025",
         tools: "AR, Effect House, Figma, VR",
         link: "http://amazeweb.shop",
@@ -311,7 +311,7 @@ const projectData = {
     le: {
         title: "LE",
         subtitle: "Local AI Agentic Bot",
-        role: "Founder / Hardware & Software Developer / Designer",
+        role: "Hardware & Software Developer / Designer",
         timeline: "April 14, 2026 → May 30, 2026",
         tools: "Raspberry Pi, Camera Module 3, Local LLM, Local Vision LLM, Cloud AI, Python, USB Microphone, USB Speaker",
         page: "projects/le.html",
@@ -335,7 +335,7 @@ const projectData = {
     huntar: {
         title: "Duckscape AR",
         subtitle: "AR Game",
-        role: "Founder / Game Designer / iOS Developer",
+        role: "Game Designer / iOS Developer",
         timeline: "August 2026 → November 2026",
         tools: "RealityKit, ARKit, SwiftUI",
         page: "projects/huntar.html",
