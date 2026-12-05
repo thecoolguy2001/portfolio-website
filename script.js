@@ -143,17 +143,17 @@ const projectData = {
         solution: "The direction is an endless road populated by other players rather than scripted traffic, with no lobbies or countdowns, so opening the app puts you on the road in seconds. How players interact on that road is the open question the ideation phase is there to answer.",
         learned: "Joy Ride is teaching me to settle the questions that define a game, like whether cars collide and how an endless run ends, before writing code against them."
     },
-    sphererun: {
-        title: "SphereRun",
+    orbsphere: {
+        title: "Orbsphere",
         subtitle: "iOS Game",
         role: "Game Designer / iOS Developer",
         timeline: "July 2026 → Present",
         tools: "Swift, SwiftUI, SceneKit, CoreMotion, GameKit, Xcode",
-        page: "projects/sphererun.html",
-        summary: "SphereRun is a tilt-controlled endless runner: steer a rolling sphere down a procedurally generated course, dodge gaps and obstacles, and grab boosts as the track keeps accelerating. Started two weeks ago and closing in on a finished build.",
+        page: "projects/orbsphere.html",
+        summary: "Orbsphere is a tilt-controlled endless runner: steer a rolling sphere down a procedurally generated course, dodge gaps and obstacles, and grab boosts as the track keeps accelerating. Started two weeks ago and closing in on a finished build.",
         problem: "One-thumb, tilt-only games are easy to describe but hard to make feel good; most either steer too twitchy to trust or too sluggish to feel exciting as speed ramps up.",
-        solution: "SphereRun maps CoreMotion tilt directly to lateral sphere movement with smoothing tuned specifically for one-handed play, layers in a procedural track generator so no two runs repeat, and uses GameKit leaderboards to give runs something to chase.",
-        learned: "SphereRun is teaching me how much of a runner's feel comes down to input smoothing and difficulty ramp tuning rather than the core mechanic itself."
+        solution: "Orbsphere maps CoreMotion tilt directly to lateral sphere movement with smoothing tuned specifically for one-handed play, layers in a procedural track generator so no two runs repeat, and uses GameKit leaderboards to give runs something to chase.",
+        learned: "Orbsphere is teaching me how much of a runner's feel comes down to input smoothing and difficulty ramp tuning rather than the core mechanic itself."
     },
     creator: {
         title: "Creator Website",
