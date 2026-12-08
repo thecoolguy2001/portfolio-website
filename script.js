@@ -9,7 +9,7 @@ const projectData = {
         title: "Visualizer",
         subtitle: "Web App",
         role: "Creator / Mobile Developer / Web Developer / UI/UX Designer",
-        timeline: "October 21, 2024 → December 2026",
+        timeline: "January 2025 → December 2026",
         tools: "API, CSS, Figma, Github, HTML, JS, Swift, Xcode",
         link: "https://visualizerwebsite.com",
         page: "projects/visualizer.html",
