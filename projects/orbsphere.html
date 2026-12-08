@@ -29,8 +29,8 @@
         <section class="project-hero">
             <p class="project-hero-label">iOS Game</p>
             <h1 class="project-hero-title">Orbsphere</h1>
-            <p class="project-hero-subtitle">A tilt-controlled endless runner: steer a rolling sphere down a procedurally generated course, dodge gaps and obstacles, and grab boosts as the track keeps accelerating.</p>
-            <div class="project-status">Active Development</div>
+            <p class="project-hero-subtitle">A grid arcade collector rendered as a chrome sphere rolling over a horizon: clear every orb on the board, don't touch the red ones, and turn with a tap on either side of the screen.</p>
+            <div class="project-status">Launching on the App Store</div>
         </section>
 
         <!-- Project Image Placeholder -->
@@ -58,7 +58,7 @@
             </div>
             <div class="project-meta-item">
                 <h4>Timeline</h4>
-                <p>July 2026 to Present</p>
+<p>July 2026 to Present</p>
             </div>
             <div class="project-meta-item">
                 <h4>Team</h4>
@@ -66,7 +66,7 @@
             </div>
             <div class="project-meta-item">
                 <h4>Tools</h4>
-                <p>Swift, SwiftUI, SceneKit, CoreMotion, GameKit, Xcode</p>
+                <p>Swift, UIKit, SceneKit, SpriteKit, Metal, AVAudioEngine, StoreKit&nbsp;2, GameKit, Google AdMob, Xcode</p>
             </div>
         </div>
 
@@ -74,79 +74,136 @@
         <div class="project-glance">
             <div class="glance-item">
                 <h4>Problem</h4>
-                <p>One-thumb, tilt-only games are simple to describe but hard to make feel good as speed ramps up.</p>
+                <p>Grid-maze arcade games are a solved genre in 2D, but put the player inside one at speed and the two things that normally carry a maze game &mdash; seeing the whole board and reacting instantly &mdash; both disappear.</p>
             </div>
             <div class="glance-item">
                 <h4>Solution</h4>
-                <p>Tilt-to-steer sphere runner with tuned input smoothing, a procedural track generator, and GameKit leaderboards.</p>
+                <p>A hand-drawn board library stamped at random orientations, a turn system with a grace window so late taps still land, and a renderer that curves the floor over a horizon so what you can't see yet arrives by fading in rather than popping.</p>
             </div>
             <div class="glance-item">
                 <h4>Outcome</h4>
-                <p>In active development, nearing a finished build.</p>
+                <p>Feature complete and configured for release: free on the App Store, ad-supported, with one $4.99 Remove Ads purchase. Store listing, Game Center leaderboard, privacy policy and support pages are all in place.</p>
             </div>
         </div>
 
         <div class="project-feed">
 
-            <!-- In Progress -->
+            <!-- Release -->
             <article class="feed-entry">
-                <p class="feed-date">In Progress</p>
+                <p class="feed-date">December 2026</p>
                 <div class="feed-card">
-                    <h2>Two Weeks In, Closing In on Done</h2>
-                    <p>Orbsphere started two weeks ago and is already close to a finished build: the core loop, tilt controls, and procedural track generator are all in place. What's left is playtesting the difficulty ramp, polishing the boost and obstacle variety, and pulling together App Store screenshots and copy.</p>
-                </div>
-            </article>
-
-            <!-- Core Loop -->
-            <article class="feed-entry">
-                <p class="feed-date">July 2026</p>
-                <div class="feed-card">
-                    <h2>Core Loop</h2>
-                    <p>Orbsphere is a one-thumb game, no thumb required at all, in fact. Tilt the phone to steer a rolling sphere left and right down a narrow track that keeps scrolling forward and speeding up. Miss a jump or clip an obstacle and the run ends; boost orbs along the way reward tight lines with a temporary speed burst.</p>
+                    <h2>Shipping It: Free, With One Purchase</h2>
+                    <p>Orbsphere goes out free. There is exactly one thing to buy &mdash; Remove Ads, a one-time $4.99 non-consumable &mdash; and ownership of it is never trusted to the device: it is read from Apple's signed entitlements at every launch, so a refund or a different Apple Account is reflected immediately and nothing can be unlocked by editing local data. The rest of the revenue is full-screen AdMob ads between runs, and most of the work there went into deciding when <em>not</em> to show one.</p>
 
                     <div class="feed-features">
                         <div class="feed-feature">
-                            <h3>Tilt steering</h3>
-                            <p>CoreMotion maps device tilt directly to lateral sphere movement, smoothed specifically for one-handed, on-the-go play.</p>
+                            <h3>New players see nothing</h3>
+                            <p>No ads at all during the first session the app is ever opened, and none until ten losses in total. First impressions decide whether anyone keeps a free game.</p>
                         </div>
                         <div class="feed-feature">
-                            <h3>Procedural track generator</h3>
-                            <p>Course segments (straightaways, gaps, obstacle clusters, boost lanes) are assembled at runtime so no two runs repeat.</p>
+                            <h3>Only after a real loss</h3>
+                            <p>An ad can only follow a run that ended on a red sphere &mdash; never after a win, and never after a death the player paid coins to continue from. Winning is never taxed.</p>
                         </div>
                         <div class="feed-feature">
-                            <h3>Escalating speed</h3>
-                            <p>The track accelerates the longer a run survives, so the difficulty curve is built into time-on-track rather than hand-placed levels.</p>
+                            <h3>Hard rate limits</h3>
+                            <p>At most one ad every third qualifying loss, and never two inside two minutes however fast the losses come. A bad streak can't turn into an ad streak.</p>
                         </div>
                         <div class="feed-feature">
-                            <h3>GameKit leaderboards</h3>
-                            <p>Best-distance leaderboards give runs something to chase beyond a single session's high score.</p>
+                            <h3>No tracking at all</h3>
+                            <p>The app never shows Apple's tracking prompt and never reads the advertising identifier. In the UK and EEA, Google's consent message runs before a single ad is requested, and an AD&nbsp;PRIVACY button in Options reopens it.</p>
                         </div>
                     </div>
                 </div>
             </article>
 
-            <!-- Design Decisions -->
+            <!-- Rendering -->
             <article class="feed-entry">
-                <p class="feed-date">July 2026</p>
+                <p class="feed-date">December 2026</p>
+                <div class="feed-card">
+                    <h2>Drawing It: Arcade Cabinet, Not a Cartoon</h2>
+                    <p>The sphere never actually moves. It sits at the origin and the board is projected around it every frame onto a curved band, so the floor falls away over a horizon the way a classic special stage does. The look is deliberately an old vector cabinet: solid black, five flat colours, no gradients and no glow &mdash; which also means every tile can be a flat quad and the frame budget goes to the ball instead.</p>
+
+                    <div class="feed-features">
+                        <div class="feed-feature">
+                            <h3>A hand-driven render loop</h3>
+                            <p>SceneKit's own view renders on a private thread with a private timer that stayed pinned at 60Hz on ProMotion iPhones, and it drew the SpriteKit HUD on that thread &mdash; so changing a menu from the main thread raced with drawing and crashed. It is now one renderer on one display link on the main thread: update, then draw, nothing ever drawn mid-change.</p>
+                        </div>
+                        <div class="feed-feature">
+                            <h3>Live reflections on metal skins</h3>
+                            <p>For the three premium finishes the whole scene is re-rendered every frame from the ball's own position in six 90&deg; views packed into one strip texture, which the ball's shader samples by reflection direction. The ball is excluded from its own probe so it never reflects its inside.</p>
+                        </div>
+                        <div class="feed-feature">
+                            <h3>Particles simulated by hand</h3>
+                            <p>The ball's trail and the portal swirl are stepped in the game loop rather than by SceneKit's particle system. Every renderer that draws a scene also advances its particle systems &mdash; with six reflection renderers in play, a stock trail spawned several times the particles on device.</p>
+                        </div>
+                        <div class="feed-feature">
+                            <h3>Zero audio assets</h3>
+                            <p>Every sound effect and both music tracks are synthesized into PCM buffers at launch using two-operator FM &mdash; the same idea behind the Mega Drive's sound chip. Nothing audio-related ships in the bundle.</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Design decisions -->
+            <article class="feed-entry">
+                <p class="feed-date">December 2026</p>
                 <div class="feed-card">
                     <h2>Design Decisions</h2>
-                    <p>One mechanic, tuned hard, beats several half-tuned ones; the whole design budget for Orbsphere went into making tilt steering and speed ramp feel right.</p>
+                    <p>The obvious move for an endless mode is to generate the boards. I went the other way: every board in the game is drawn by hand, and the randomness lives in which one you get and which way round it is. A generated maze is valid by construction and shaped by nothing; a drawn one has a route through it that someone meant.</p>
                     <div class="design-decisions">
                         <div class="decision-card">
-                            <h4>Tilt only, no taps</h4>
-                            <p>Jumping happens automatically at marked gaps rather than on a tap, keeping both hands free and the input surface to a single axis.</p>
+                            <h4>Hand-built boards, randomized presentation</h4>
+                            <p>Twenty-two board templates across three difficulty tiers, the hardest held back until wave three. Each is stamped at one of eight orientations &mdash; four rotations, optionally mirrored &mdash; with coins scattered onto random orb cells, so a board you know still reads differently.</p>
                         </div>
                         <div class="decision-card">
-                            <h4>Smoothing over raw sensitivity</h4>
-                            <p>Raw CoreMotion input reads twitchy. A short smoothing window on tilt input was the single biggest feel improvement in two weeks of tuning.</p>
+                            <h4>Least recently played, not random</h4>
+                            <p>Plain random kept serving the same few boards at the start of every run, which is exactly where repetition is most noticeable. Selection now draws from the stalest third of the library, and play history is written to disk so it survives relaunches.</p>
                         </div>
                         <div class="decision-card">
-                            <h4>Speed as the difficulty knob</h4>
-                            <p>Rather than hand-authoring harder levels, the track generator stays constant and global scroll speed ramps over time: simpler to build, and it reads as "the game is testing you," not "the game changed."</p>
+                            <h4>A turn window, not a turn frame</h4>
+                            <p>Turns resolve at cell centres, which at six cells a second means a tap a fraction late costs a whole extra cell. A tap within a quarter-cell of the gridline just crossed is honoured for that line instead &mdash; the single biggest change to how the game feels.</p>
                         </div>
                         <div class="decision-card">
-                            <h4>Runs stay short</h4>
-                            <p>Most runs are designed to end within a minute or two. A quick loss-to-retry loop matters more for a tilt runner than a long single session.</p>
+                            <h4>Pay to continue, don't watch to continue</h4>
+                            <p>Arcade deaths can be bought back with coins the player earned: 300, doubling each time within a run. Every red sphere within two cells is cleared first, so a continue gives a fair moment to steer rather than a death three frames later.</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Wave transition -->
+            <article class="feed-entry">
+                <p class="feed-date">December 2026</p>
+                <div class="feed-card">
+                    <h2>Clearing a Board Without a Cut</h2>
+                    <p>The detail that took longest is one most players will never consciously notice. Collecting the last orb in Arcade doesn't cut to a screen or swap the world out from under you: the red spheres still standing bounce away and clear, a portal appears ten cells ahead on that same emptied board, and the next wave isn't built until the instant the ball crosses it &mdash; mid-crossing, so the warp effect covers the swap.</p>
+                    <p>Starts work the same way. Every run and every wave begins with thirteen blank rows of floor, so the board ahead isn't hidden by a trick; it is genuinely just far away, and it arrives through the same distance fade as anything else you roll toward. Nothing in the game ever appears out of nowhere.</p>
+                </div>
+            </article>
+
+            <!-- Core loop -->
+            <article class="feed-entry">
+                <p class="feed-date">November 2026</p>
+                <div class="feed-card">
+                    <h2>Core Loop</h2>
+                    <p>Collect every blue orb on the board to clear it. Touch one of the red spheres and the run is over. Gold coins are bonus currency. Tap the left or right half of the screen &mdash; or swipe, if that's your habit &mdash; to turn ninety degrees at the next cell. Both axes of every board wrap, so rolling off one edge brings you back on the other.</p>
+
+                    <div class="feed-features">
+                        <div class="feed-feature">
+                            <h3>Twenty hand-built levels</h3>
+                            <p>FIRST ORBIT through FINAL ORBIT, each with its own rolling speed from 2.6 cells a second up to 6.2. They unlock in order and score one to three stars, with all three reserved for taking every coin on the board.</p>
+                        </div>
+                        <div class="feed-feature">
+                            <h3>Endless Arcade</h3>
+                            <p>Waves of boards with speed climbing each time to a hard cap. Score is 100 an orb, 50 a coin and 1,000 a wave, and your best goes to a Game Center leaderboard &mdash; quietly, and never blocking play if you aren't signed in.</p>
+                        </div>
+                        <div class="feed-feature">
+                            <h3>A shop the coins pay for</h3>
+                            <p>Eight ball skins, from a free silver up to a 2,500-coin chrome. Three are metal finishes with the real reflections above, which gives the currency somewhere to go that isn't a difficulty discount.</p>
+                        </div>
+                        <div class="feed-feature">
+                            <h3>A menu that plays itself</h3>
+                            <p>The main menu runs a live game on autopilot: it steers clear of red spheres and drifts toward nearby orbs. New orbs are only ever added in the stretch behind the ball, out of sight, so the demo never visibly cheats.</p>
                         </div>
                     </div>
                 </div>
@@ -154,46 +211,56 @@
 
             <!-- Wireframe -->
             <article class="feed-entry">
-                <p class="feed-date">July 2026</p>
+                <p class="feed-date">November 2026</p>
                 <div class="feed-card">
                     <h2>Wireframe &amp; Annotations</h2>
-                    <p>The run screen has to stay out of the way; the sphere and the track are the interface. Wireframe shows the in-run HUD layout.</p>
+                    <p>The HUD has one job: tell you how far through the board you are without ever sitting where the track is. Two pills in the top corners, pause between them, and nothing else.</p>
                     <div class="wireframe">
                         <div class="wireframe-frame browser">
-                            <div class="wireframe-screen" style="min-height:320px;background:#0f2027;color:white;padding:20px;gap:16px;">
-                                <div class="wf-row" style="align-items:flex-start;">
-                                    <div style="flex:0;font-size:1.4rem;font-weight:700;letter-spacing:0.04em;">0412m</div>
+                            <div class="wireframe-screen" style="min-height:320px;background:#000;color:white;padding:20px;gap:16px;">
+                                <div class="wf-row" style="align-items:flex-start;gap:12px;">
+                                    <div style="flex:0 0 auto;padding:6px 16px;border-radius:999px;border:1.5px solid rgba(38,235,242,0.7);font-size:1rem;font-weight:700;color:#26ebf2;">&#9679; 14</div>
                                     <div class="wf-block" style="background:transparent;flex:1;"></div>
-                                    <div style="flex:0;width:28px;height:28px;border-radius:50%;background:#38ef7d;"></div>
+                                    <div style="flex:0 0 auto;padding:6px 14px;border-radius:999px;border:1.5px solid rgba(255,199,13,0.5);font-size:0.95rem;color:rgba(255,255,255,0.5);">&#10074;&#10074;</div>
+                                    <div class="wf-block" style="background:transparent;flex:1;"></div>
+                                    <div style="flex:0 0 auto;padding:6px 16px;border-radius:999px;border:1.5px solid rgba(255,199,13,0.7);font-size:1rem;font-weight:700;color:#ffc70d;">3 &#9679;</div>
                                 </div>
-                                <div class="wf-block fill center" style="background:rgba(56,239,125,0.12);color:#7effb0;min-height:180px;">Track + Sphere</div>
+                                <div class="wf-block fill center" style="background:rgba(38,235,242,0.08);color:#26ebf2;min-height:180px;">Board curving over the horizon</div>
                                 <div class="wf-callout" style="top:14px;left:14px;">1</div>
-                                <div class="wf-callout" style="top:14px;right:14px;">2</div>
-                                <div class="wf-callout" style="top:50%;left:50%;transform:translate(-50%,-50%);">3</div>
+                                <div class="wf-callout" style="top:14px;left:50%;transform:translateX(-50%);">2</div>
+                                <div class="wf-callout" style="top:14px;right:14px;">3</div>
+                                <div class="wf-callout" style="top:58%;left:50%;transform:translate(-50%,-50%);">4</div>
                             </div>
                         </div>
-                        <p class="wireframe-caption">Run screen: distance counter, boost indicator, and the track itself filling the frame.</p>
+                        <p class="wireframe-caption">Run screen: orb pill, pause, coin pill, and the board filling everything below them.</p>
                     </div>
                     <div class="annotations">
                         <div class="annotation-item">
                             <span class="annotation-num">1</span>
                             <div class="annotation-text">
-                                <h4>Distance counter</h4>
-                                <p>The only persistent number on screen: small, top-left, never blocking the track.</p>
+                                <h4>Orb count</h4>
+                                <p>Orbs collected on this board, counting up. It started as a countdown to zero; counting up reads as progress instead of a timer running out.</p>
                             </div>
                         </div>
                         <div class="annotation-item">
                             <span class="annotation-num">2</span>
                             <div class="annotation-text">
-                                <h4>Boost indicator</h4>
-                                <p>Lights up while a boost is active so the speed change reads as intentional, not disorienting.</p>
+                                <h4>Pause</h4>
+                                <p>Dead centre, between the two pills &mdash; the one spot on the top edge that isn't under either thumb during a turn.</p>
                             </div>
                         </div>
                         <div class="annotation-item">
                             <span class="annotation-num">3</span>
                             <div class="annotation-text">
-                                <h4>Track fills the frame</h4>
-                                <p>No chrome around the play area; the whole screen is the game, edge to edge.</p>
+                                <h4>Coins this run</h4>
+                                <p>Gold, mirrored into the opposite corner, and banked to the wallet only when the run actually ends &mdash; which is also what makes them spendable on a continue mid-run.</p>
+                            </div>
+                        </div>
+                        <div class="annotation-item">
+                            <span class="annotation-num">4</span>
+                            <div class="annotation-text">
+                                <h4>Taps land on the board, not on buttons</h4>
+                                <p>There are no on-screen controls. The whole area below the pills is the input surface: left half turns left, right half turns right.</p>
                             </div>
                         </div>
                     </div>
@@ -202,19 +269,19 @@
 
             <!-- Problem -->
             <article class="feed-entry">
-                <p class="feed-date">July 2026</p>
+                <p class="feed-date">November 2026</p>
                 <div class="feed-card">
                     <h2>Problem</h2>
-                    <p>One-thumb, tilt-only games are easy to pitch and hard to make feel good. Most either steer too twitchy to trust or too sluggish to feel exciting once the track speeds up, and I wanted to see how far a single, well-tuned mechanic could carry a whole game.</p>
+                    <p>A grid maze is a solved problem in two dimensions, and the solution depends entirely on being able to see the whole board. Put the player inside the maze at six cells a second and both of the things that normally carry the genre are gone: you can't plan a route you can't see, and you can't react on the frame you'd like to because movement is locked to a grid. Orbsphere was an attempt to find out what has to be added back &mdash; in rendering, in input timing, and in how boards are chosen &mdash; before a first-person maze game feels fair rather than merely fast.</p>
                 </div>
             </article>
 
-            <!-- Project Start -->
+            <!-- Project start -->
             <article class="feed-entry">
                 <p class="feed-date">July 2026</p>
                 <div class="feed-card-plain">
                     <h2>Project Started</h2>
-                    <p>Orbsphere began as a two-week scope: a single mechanic (tilt-steer a rolling sphere down an ever-accelerating course) pushed as far as it could go in that window. Core loop, controls, and track generation came together fast; the remaining time is going toward tuning and store prep.</p>
+                    <p>Started in July 2026 as a project scaffold and an idea about curved floors. The game itself was built out across November and December 2026, and the last stretch went to the parts nobody sees in a screenshot: the render loop rewrite, the ad pacing rules, and the store, leaderboard and privacy work a release actually needs.</p>
                 </div>
             </article>
 
@@ -222,7 +289,7 @@
 
         <!-- CTA -->
         <section class="project-cta">
-            <h2>More on Orbsphere coming soon</h2>
+            <h2>Orbsphere is launching on the App&nbsp;Store</h2>
             <a href="../index.html#projects" class="btn-primary">
                 Back to Projects
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>

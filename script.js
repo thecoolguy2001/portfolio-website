@@ -148,12 +148,12 @@ const projectData = {
         subtitle: "iOS Game",
         role: "Game Designer / iOS Developer",
         timeline: "July 2026 → Present",
-        tools: "Swift, SwiftUI, SceneKit, CoreMotion, GameKit, Xcode",
+        tools: "Swift, UIKit, SceneKit, SpriteKit, Metal, AVAudioEngine, StoreKit 2, GameKit, Google AdMob, Xcode",
         page: "projects/orbsphere.html",
-        summary: "Orbsphere is a tilt-controlled endless runner: steer a rolling sphere down a procedurally generated course, dodge gaps and obstacles, and grab boosts as the track keeps accelerating. Started two weeks ago and closing in on a finished build.",
-        problem: "One-thumb, tilt-only games are easy to describe but hard to make feel good; most either steer too twitchy to trust or too sluggish to feel exciting as speed ramps up.",
-        solution: "Orbsphere maps CoreMotion tilt directly to lateral sphere movement with smoothing tuned specifically for one-handed play, layers in a procedural track generator so no two runs repeat, and uses GameKit leaderboards to give runs something to chase.",
-        learned: "Orbsphere is teaching me how much of a runner's feel comes down to input smoothing and difficulty ramp tuning rather than the core mechanic itself."
+        summary: "Orbsphere is a grid arcade collector played from inside the maze: a chrome sphere rolls over a curving horizon, you clear every blue orb on the board, avoid the red ones, and turn ninety degrees by tapping either side of the screen. Twenty hand-built levels plus an endless Arcade mode, shipping free with a single Remove Ads purchase.",
+        problem: "A grid maze is a solved problem in 2D, but only because you can see the whole board. Played from inside it at six cells a second, you can neither plan a route you cannot see nor react on the exact frame you want to, since movement is locked to the grid.",
+        solution: "Twenty-two hand-built board templates stamped at eight random orientations instead of a procedural generator, a turn system that honours a tap up to a quarter-cell late, and a renderer that curves the floor over a horizon so nothing ever pops into view. Arcade scores go to a Game Center leaderboard, and coins buy ball skins or a continue.",
+        learned: "That randomness is not the same thing as variety. Picking boards at random kept serving the same few at the start of every run, which is exactly where repetition shows most; tracking how recently each board was played and drawing from the stalest third felt far more varied than true random did, with no new boards added."
     },
     creator: {
         title: "Creator Website",
