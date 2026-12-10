@@ -124,12 +124,12 @@ const projectData = {
         subtitle: "Apple TV Game",
         role: "Game Designer / tvOS Developer",
         timeline: "April 2026 → Present",
-        tools: "Swift, SwiftUI, tvOS, GameController, Multipeer Connectivity, Xcode, Figma",
+        tools: "Swift, SwiftUI, RealityKit, tvOS, Blender, Python, USD, Xcode",
         page: "projects/familyduel.html",
-        summary: "Family Duel is a living-room party game for Apple TV, where two teams face off on the big screen, buzzing in from their own phones to answer survey-style questions before the clock runs out. Built for game night, not a single player alone on a couch.",
-        problem: "Apple TV has almost no local multiplayer party games built for a room full of people, and the single Siri Remote makes head-to-head competition awkward; there's no good way to give two teams their own buzzer.",
-        solution: "Family Duel turns each player's iPhone into a wireless buzzer over the local network, while the TV runs the show, displaying the question, timer, and score for the whole room to see. Survey-style questions reward reading the room as much as knowing the answer.",
-        learned: "Family Duel is teaching me how to design for the 10-foot living-room experience and how to treat a phone as a lightweight game controller instead of the primary screen."
+        summary: "Family Duel is a survey showdown for Apple TV. Two teams face off on the big screen, buzzing in from either side of the Siri Remote, while an animated host runs the game on a 3D studio set: reading the questions, revealing the board and reacting to every answer.",
+        problem: "Apple TV has almost no local multiplayer party games built for a room full of people, and the single Siri Remote makes head-to-head competition awkward: there's no obvious way to give two teams their own buzzer.",
+        solution: "The remote lies flat between the teams and each side of the clickpad is a buzzer, so nobody installs anything to play. The TV runs the show on a 3D set built and textured entirely from Python scripts in Blender and rendered live with RealityKit, hosted by a rigged cartoon character who blinks, talks and gestures.",
+        learned: "Family Duel is teaching me to design for the couch: building a whole 3D studio and character from code, and learning that on a TV, less on-screen graphics reads as more polished. A full broadcast graphics package was cut back to plain white type and one gold accent."
     },
     rasherrace: {
         title: "Rasher Race",

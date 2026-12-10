@@ -29,16 +29,26 @@
         <section class="project-hero">
             <p class="project-hero-label">Apple TV Game</p>
             <h1 class="project-hero-title">Family Duel</h1>
-            <p class="project-hero-subtitle">A living-room trivia duel where two teams face off on the big screen, buzzing in from their own phones to answer survey-style questions before the clock runs out.</p>
+            <p class="project-hero-subtitle">A survey showdown for Apple TV: two teams buzz in from either side of the Siri Remote while an animated host runs the game on a 3D studio set.</p>
             <div class="project-status">Active Development</div>
         </section>
 
         <!-- Project Image Placeholder -->
         <div class="project-image">
-            <div class="project-image-placeholder" style="background: linear-gradient(135deg, #2b0a3d 0%, #6a3093 50%, #a044ff 100%);">
-                Family Duel
-            </div>
+            <video class="project-hero-video" autoplay muted loop playsinline disablePictureInPicture poster="../project images/FamilyDuel.png">
+                <source src="../project images/FamilyDuelVideo.mov" type="video/quicktime">
+                <source src="../project images/FamilyDuelVideo.mov" type="video/mp4">
+            </video>
         </div>
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const video = document.querySelector('.project-hero-video');
+                if (video) {
+                    video.muted = true;
+                    video.play().catch(() => {});
+                }
+            });
+        </script>
 
         <!-- Meta -->
         <div class="project-meta">
@@ -56,7 +66,7 @@
             </div>
             <div class="project-meta-item">
                 <h4>Tools</h4>
-                <p>Swift, SwiftUI, tvOS, GameController, Multipeer Connectivity, Xcode, Figma</p>
+                <p>Swift, SwiftUI, RealityKit, tvOS, Blender, Python, USD, Xcode</p>
             </div>
         </div>
 
@@ -64,15 +74,15 @@
         <div class="project-glance">
             <div class="glance-item">
                 <h4>Problem</h4>
-                <p>Apple TV has almost no local multiplayer party games, and the single Siri Remote makes head-to-head play awkward.</p>
+                <p>Apple TV has almost no local party games built for a room full of people, and one Siri Remote makes head-to-head play awkward.</p>
             </div>
             <div class="glance-item">
                 <h4>Solution</h4>
-                <p>Turns each player's iPhone into a wireless buzzer over the local network while the TV runs questions, timer, and score.</p>
+                <p>Each team takes one side of the remote's clickpad as its buzzer, while an animated host runs the board on a 3D studio set the whole room can follow.</p>
             </div>
             <div class="glance-item">
-                <h4>Outcome</h4>
-                <p>In active development.</p>
+                <h4>Status</h4>
+                <p>In active development. The 3D studio, the host and the animated start screen run on Apple TV; the round flow works as a 2D prototype.</p>
             </div>
         </div>
 
@@ -82,8 +92,121 @@
             <article class="feed-entry">
                 <p class="feed-date">In Progress</p>
                 <div class="feed-card">
-                    <h2>More Coming Soon</h2>
-                    <p>Family Duel is still under active development. The core buzz-in loop and phone-as-controller pairing are working end to end; remaining work is rounding out the question bank, tuning the steal mechanic, and polishing the TV-side presentation for a full game night.</p>
+                    <h2>Where It Stands</h2>
+                    <p>The studio, the host and the start screen are running on Apple TV. The full round (face-off, board, strikes, steal and scoring) plays end to end as a 2D prototype, with answers revealed by hand. Next up: matching typed and spoken answers against the survey, team setup with avatars, the host's voice, buzzing from the remote, and moving the round onto the 3D stage.</p>
+                </div>
+            </article>
+
+            <!-- UI -->
+            <article class="feed-entry">
+                <p class="feed-date">December 2026</p>
+                <div class="feed-card">
+                    <h2>Less on Screen</h2>
+                    <p>The first menu over the 3D set was a full broadcast graphics package: slanted panels with gold metal bezels, an extruded logo, a scrolling ticker and an ON AIR badge. On a TV it was too much, with every element fighting the set behind it for attention. It was cut back to white type, one gold accent and nothing else. Buttons are plain text that turn into a gold pill when focused, and the stage now does the work of looking like a show.</p>
+                </div>
+            </article>
+
+            <!-- Host -->
+            <article class="feed-entry">
+                <p class="feed-date">December 2026</p>
+                <div class="feed-card">
+                    <h2>Building the Host</h2>
+                    <p>The first host was assembled from spheres and capsules, and it looked like it. He was rebuilt as a polished cartoon character, modelled entirely from a Python script in Blender, so every proportion is a number that can be tuned and rebuilt in seconds.</p>
+                    <div class="feed-features">
+                        <div class="feed-feature">
+                            <h3>Sculpted, not assembled</h3>
+                            <p>The body, head, hands and suit are swept from cross-sections along smooth paths and subdivided, which gives seamless forms with clean topology instead of primitives stuck together.</p>
+                        </div>
+                        <div class="feed-feature">
+                            <h3>A face that reads from the couch</h3>
+                            <p>A wide grin with teeth and tongue, glossy eyes with irises and catchlights, eyelids, heavy brows and a swept pompadour. Thin details are shrink-wrapped onto the surfaces they sit on.</p>
+                        </div>
+                        <div class="feed-feature">
+                            <h3>Rigged to perform</h3>
+                            <p>A full skeleton with blinking eyelids and a jaw for talking, and six clips: idle, wave, celebrate, groan, talk and present. All of them sit on one timeline that the app slices into separate animations.</p>
+                        </div>
+                        <div class="feed-feature">
+                            <h3>Light enough for a TV box</h3>
+                            <p>The first pass was 222,000 vertices. Keeping full detail only on the face brought it down to 85,000 without a visible difference from the couch.</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Studio -->
+            <article class="feed-entry">
+                <p class="feed-date">December 2026</p>
+                <div class="feed-card">
+                    <h2>A Studio Built in Code</h2>
+                    <p>The set is generated the same way: a Python script builds it in Blender and exports it to USD, and RealityKit renders it live on the Apple TV. Nothing is modelled by hand, so the whole studio can be rebuilt from scratch with one command.</p>
+                    <div class="feed-features">
+                        <div class="feed-feature">
+                            <h3>Baked texture</h3>
+                            <p>The untextured set looked flat and generated. Floor tiles with a gold sunburst, quilted wall panels, an LED wall, scuffs and wear are designed as procedural materials and baked into image textures, since that's all the export format carries.</p>
+                        </div>
+                        <div class="feed-feature">
+                            <h3>Real reflections</h3>
+                            <p>A 360&deg; render of the set is fed back in as its own environment light, so gold trim, chrome and gloss reflect the studio instead of an empty void.</p>
+                        </div>
+                        <div class="feed-feature">
+                            <h3>Light beams</h3>
+                            <p>Transparency doesn't survive the export, so the beams from the lighting rig get a see-through material in the app that fades away from the lens.</p>
+                        </div>
+                        <div class="feed-feature">
+                            <h3>An attract mode</h3>
+                            <p>The start screen is the live set. A camera director glides through four TV-style shots at constant speed, cutting while still moving, and cues the host to wave, present or talk on each one.</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Buzzer -->
+            <article class="feed-entry">
+                <p class="feed-date">December 2026</p>
+                <div class="feed-card">
+                    <h2>Rethinking the Buzzer</h2>
+                    <p>The April plan made every player's phone a buzzer. Scoping version one raised a simpler question: what if the remote on the coffee table is the buzzer?</p>
+                    <div class="design-decisions">
+                        <div class="decision-card">
+                            <h4>One remote, two sides</h4>
+                            <p>The Siri Remote lies flat between the teams. Each team owns one side of the clickpad, and the first press wins the face-off. Nobody has to install anything before playing.</p>
+                        </div>
+                        <div class="decision-card">
+                            <h4>Controllers as an option</h4>
+                            <p>Game controllers can stand in as buzzers for households that have them, but the game never requires them.</p>
+                        </div>
+                        <div class="decision-card">
+                            <h4>The phone app moves to 1.1</h4>
+                            <p>The iPhone companion is still planned, but as an upgrade after launch rather than something the first release depends on.</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Scope -->
+            <article class="feed-entry">
+                <p class="feed-date">December 2026</p>
+                <div class="feed-card">
+                    <h2>Scoping Version One</h2>
+                    <p>Before the 3D work began, the first release was pinned down so the rest of the build had a fixed target.</p>
+                    <div class="design-decisions">
+                        <div class="decision-card">
+                            <h4>An App Store launch</h4>
+                            <p>A paid app with no in-app purchases: one price, the whole game.</p>
+                        </div>
+                        <div class="decision-card">
+                            <h4>Real teams</h4>
+                            <p>One to five players per team, each with a name and a preset character avatar in their own colours.</p>
+                        </div>
+                        <div class="decision-card">
+                            <h4>A host with a voice</h4>
+                            <p>An animated host on a 3D stage reads the questions and reacts to answers in a synthesized voice.</p>
+                        </div>
+                        <div class="decision-card">
+                            <h4>A bonus round</h4>
+                            <p>An original speed round to close out the game, so it ends on a high instead of just a final score.</p>
+                        </div>
+                    </div>
                 </div>
             </article>
 
@@ -222,7 +345,7 @@
                 <p class="feed-date">April 2026</p>
                 <div class="feed-card-plain">
                     <h2>Project Started</h2>
-                    <p>Family Duel began as an attempt to bring a proper local multiplayer party game to the living room: two teams, phones as buzzers, and the TV running the show. Core buzz-in and pairing came together first; the question bank and presentation polish are ongoing.</p>
+                    <p>Family Duel began as an attempt to bring a proper local multiplayer party game to the living room: two teams, a buzzer each, and the TV running the show. The first build was a 2D SwiftUI prototype of the round; in December 2026 it was scoped for the App Store and rebuilt around a 3D studio and an animated host.</p>
                 </div>
             </article>
 
@@ -230,7 +353,7 @@
 
         <!-- CTA -->
         <section class="project-cta">
-            <h2>More on Family Duel coming soon</h2>
+            <h2>Family Duel is in active development</h2>
             <a href="../index.html#projects" class="btn-primary">
                 Back to Projects
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
