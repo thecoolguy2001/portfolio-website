@@ -136,12 +136,12 @@ const projectData = {
         subtitle: "iOS Game",
         role: "Game Designer / iOS Developer",
         timeline: "September 2026 → Present",
-        tools: "Swift, SwiftUI, Xcode, Figma (planned)",
+        tools: "Swift, SpriteKit, SwiftUI, GameKit, AVAudioEngine, Core Motion, Xcode",
         page: "projects/rasherrace.html",
-        summary: "Rasher Race is an endless multiplayer driving game in ideation: one road that never ends, shared with real players who drift in and out of the run. The concept and core loop are still being defined, and nothing is built yet.",
+        summary: "Rasher Race is an endless retro highway racer for iPhone. You ride a car or a bike through pixel-art traffic, chaining close passes into combos, and anyone else online is merged onto your highway at the next entrance. There's no lobby: one RIDE button puts you on the road straight away.",
         problem: "Mobile driving games sit at two extremes. Endless runners are easy to pick up but lonely, while racing sims are social but ask for a real time commitment before anything happens.",
-        solution: "The direction is an endless road populated by other players rather than scripted traffic, with no lobbies or countdowns, so opening the app puts you on the road in seconds. How players interact on that road is the open question the ideation phase is there to answer.",
-        learned: "Rasher Race is teaching me to settle the questions that define a game, like whether cars collide and how an endless run ends, before writing code against them."
+        solution: "A portrait, one-thumb racer where the road and traffic are generated from a shared seed and clock, so riders who find each other through Game Center can share a highway by sending only their own position. The ride that started first wins, and everyone else joins it at the next on-ramp.",
+        learned: "Rasher Race taught me to cut features that contradict the brief, like a lobby in a game meant to have none, and to judge art on device: the first vehicles were pixelated vectors, and only redrawing them as true pixel art made them look right."
     },
     orbsphere: {
         title: "Orbsphere",

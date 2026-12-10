@@ -29,7 +29,7 @@
         <section class="project-hero">
             <p class="project-hero-label">iOS Game</p>
             <h1 class="project-hero-title">Rasher Race</h1>
-            <p class="project-hero-subtitle">An endless multiplayer driving game: one open road that never ends, shared with other players who drift in and out of your run.</p>
+            <p class="project-hero-subtitle">An endless retro highway racer for iPhone: cut up traffic on a car or a bike, kick and smoke other riders, and anyone online drops onto your highway at the next entrance.</p>
             <div class="project-status">Active Development</div>
         </section>
 
@@ -54,7 +54,7 @@
             </div>
             <div class="project-meta-item">
                 <h4>Tools</h4>
-                <p>Swift, SwiftUI, Xcode, Figma (planned)</p>
+                <p>Swift, SpriteKit, SwiftUI, GameKit, AVAudioEngine, Core Motion, Xcode</p>
             </div>
         </div>
 
@@ -65,12 +65,12 @@
                 <p>Mobile driving games are either solo endless runners or heavy racing sims. Almost nothing sits in between as something social and low commitment.</p>
             </div>
             <div class="glance-item">
-                <h4>Direction</h4>
-                <p>An endless road shared with real players, where driving near other people is the point rather than beating them to a finish line.</p>
+                <h4>Solution</h4>
+                <p>A portrait, one-thumb highway racer where you start riding the instant you tap RIDE, and anyone else online is merged onto your highway at the next entrance &mdash; no lobby, no countdown, no waiting for a match.</p>
             </div>
             <div class="glance-item">
                 <h4>Status</h4>
-                <p>Ideation. Concept and core loop are still being defined; no build yet.</p>
+                <p>Playable on iPhone. Solo rides with AI riders work end to end; drop-in Game Center multiplayer is built and waiting on testing across real devices.</p>
             </div>
         </div>
 
@@ -80,8 +80,196 @@
             <article class="feed-entry">
                 <p class="feed-date">In Progress</p>
                 <div class="feed-card">
-                    <h2>Still in Ideation</h2>
-                    <p>Rasher Race is at the concept stage. Nothing is built yet: what exists is the shape of the game and the list of questions worth answering before any code gets written. The next steps are settling the multiplayer model, sketching the run screen, and prototyping how driving actually feels under a thumb.</p>
+                    <h2>Where It Stands</h2>
+                    <p>The concept from September is now a game. Everything on screen &mdash; the road, the traffic, the riders, the HUD, the sound &mdash; is generated in code, and a solo ride plays start to finish on iPhone. What's left is the part a simulator can't prove: putting two to eight real phones on the same highway through Game Center, followed by the App Store Connect setup, the leaderboard, and an art pass on the trucks and buses to match the cars.</p>
+                </div>
+            </article>
+
+            <!-- Multiplayer -->
+            <article class="feed-entry">
+                <p class="feed-date">December 2026</p>
+                <div class="feed-card">
+                    <h2>Multiplayer Without a Lobby</h2>
+                    <p>The brief was &ldquo;no lobbies or countdowns&rdquo;, and the first build broke it: separate RIDE SOLO and RIDE ONLINE buttons, and a lobby that waited for a match before anyone could move. That went. There is one RIDE button now, and you are always riding within a couple of seconds. If you're signed in to Game Center, matchmaking runs quietly in the background while you ride, and when riders find each other their rides merge.</p>
+                    <div class="feed-features">
+                        <div class="feed-feature">
+                            <h3>The road is a formula</h3>
+                            <p>Curves, hills, on-ramps and every car in traffic are pure functions of a ride's seed and its start time. Two phones that share those two numbers see identical traffic without ever sending it, so the network only carries each rider's own position and speed, about twelve times a second.</p>
+                        </div>
+                        <div class="feed-feature">
+                            <h3>The oldest ride wins</h3>
+                            <p>When two rides connect, whichever started first keeps its highway. Everyone else is moved onto it at the next entrance ahead of its owner, keeping their score, time and nitro, and gets a short 3-2-1 on the ramp before merging in.</p>
+                        </div>
+                        <div class="feed-feature">
+                            <h3>The owner keeps the door open</h3>
+                            <p>The rider whose highway everyone shares keeps matchmaking running for up to eight players. If they leave, the next rider takes that job over, so the highway never closes behind them.</p>
+                        </div>
+                        <div class="feed-feature">
+                            <h3>AI riders step aside</h3>
+                            <p>Riding alone, three AI bikers and drivers share the road so it never feels empty. The moment a real rider arrives on your highway, they peel off &mdash; nobody else would see them, so they can't be there.</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Entrances -->
+            <article class="feed-entry">
+                <p class="feed-date">December 2026</p>
+                <div class="feed-card">
+                    <h2>Highway Entrances</h2>
+                    <p>If people are going to join mid-ride, they need somewhere believable to come from. The first version just widened the road on the right, which read as a wide shoulder, not an on-ramp. Every entrance is now its own road: it starts off to the side across the grass, swings in to meet the highway at a striped gore, runs alongside as a merge lane behind a dashed line, and tapers out after a MERGE LEFT warning. One comes along roughly every 1.2&nbsp;km.</p>
+                    <p>The ramp carries you along its curve the way a bend in the road would, so nobody has to fight the steering just to stay on it. Every ride starts on one, players joining mid-ride spawn on one, and the title screen is the live game with your own bike idling on the start ramp while traffic streams past.</p>
+                </div>
+            </article>
+
+            <!-- Design decisions -->
+            <article class="feed-entry">
+                <p class="feed-date">December 2026</p>
+                <div class="feed-card">
+                    <h2>Answering the Open Questions</h2>
+                    <p>September ended with four questions that would decide what the game is. Building it answered all of them.</p>
+                    <div class="design-decisions">
+                        <div class="decision-card">
+                            <h4>What are players doing together? Cutting up traffic.</h4>
+                            <p>Threading past a car within a lane's width is a cut-up, and chaining them builds a combo up to x10. Riding near other players adds a x1.5 pack bonus, so being close to people pays better than leaving them behind.</p>
+                        </div>
+                        <div class="decision-card">
+                            <h4>Do cars collide? Yes, and you can fight.</h4>
+                            <p>Traffic is solid: clip it and you're shoved, rear-end it and you're stopped, hit it hard on a bike and you're off. Bikes can kick a rider alongside them into a sideways swerve; cars can drop a smoke screen that whites out the screen of whoever is tailing them.</p>
+                        </div>
+                        <div class="decision-card">
+                            <h4>How does a run end? The clock.</h4>
+                            <p>You start with 70 seconds and checkpoints every 3&nbsp;km add time back, a little less each one. Crashing costs time rather than the run, so a bad moment hurts without ending things.</p>
+                        </div>
+                        <div class="decision-card">
+                            <h4>How many players? Up to eight.</h4>
+                            <p>Enough for a highway to feel busy, few enough that every name tag means something. There are no positions or placings &mdash; an endless road has nobody to finish ahead of.</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Controls -->
+            <article class="feed-entry">
+                <p class="feed-date">December 2026</p>
+                <div class="feed-card">
+                    <h2>One Thumb</h2>
+                    <p>The first control scheme was four on-screen pads &mdash; left, right, gas, brake &mdash; and it was the wrong game for a phone held in one hand. It became a single gesture: hold anywhere to drive, slide your thumb left or right to steer, let go and the bike eases down to a slow cruise instead of stopping. Steering is relative to where your thumb landed, and the anchor trails your thumb past full lock, so reversing direction responds instantly.</p>
+                    <div class="feed-features">
+                        <div class="feed-feature">
+                            <h3>Six rides</h3>
+                            <p>Three cars and three bikes, each with its own top speed, acceleration, handling and toughness, in eight paints. Bikes split lanes and kick; cars survive bumps and smoke.</p>
+                        </div>
+                        <div class="feed-feature">
+                            <h3>Corner buttons only</h3>
+                            <p>NITRO sits bottom right and KICK or SMOKE bottom left, depending on what you're riding. Everything else on the screen is the drive pad.</p>
+                        </div>
+                        <div class="feed-feature">
+                            <h3>Tilt, if you want it</h3>
+                            <p>Tilt steering is a toggle in the garage. Holding still drives, so it stays one-handed either way.</p>
+                        </div>
+                        <div class="feed-feature">
+                            <h3>Portrait, not landscape</h3>
+                            <p>The first build was landscape. Flipping it to portrait meant re-framing the projection so the rider sits low with a long view of the road ahead, and rebuilding every screen as a vertical stack.</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Wireframe -->
+            <article class="feed-entry">
+                <p class="feed-date">December 2026</p>
+                <div class="feed-card">
+                    <h2>Wireframe &amp; Annotations</h2>
+                    <p>The HUD is built like a 90s arcade cabinet: three plates across the top, two buttons in the bottom corners, and the road everywhere in between.</p>
+                    <div class="wireframe">
+                        <div class="wireframe-frame phone">
+                            <div class="wireframe-screen" style="min-height:440px;background:linear-gradient(#2563c9 0%,#76b4ee 38%,#4c9a33 38%,#4c9a33 100%);padding:34px 10px 12px;gap:8px;">
+                                <div class="wf-row tight">
+                                    <div class="wf-block" style="background:#22201e;border:2px solid #0e0c0b;flex:0 0 26%;height:44px;border-top:10px solid #f2b705;"></div>
+                                    <div class="wf-block" style="background:#22201e;border:2px solid #0e0c0b;flex:1;height:44px;border-top:10px solid #d7261e;"></div>
+                                    <div class="wf-block" style="background:#22201e;border:2px solid #0e0c0b;flex:0 0 26%;height:44px;border-top:10px solid #e8dfc8;"></div>
+                                </div>
+                                <div class="wf-block" style="background:#22201e;width:34px;height:16px;align-self:center;flex:0 0 auto;"></div>
+                                <div class="wf-block fill center" style="background:rgba(110,110,116,0.85);color:white;font-weight:600;min-height:200px;clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);"></div>
+                                <div class="wf-row">
+                                    <div class="wf-block" style="background:#d7261e;border:4px solid #141210;border-radius:50%;flex:0 0 52px;height:52px;"></div>
+                                    <div class="wf-block" style="background:transparent;flex:1;"></div>
+                                    <div class="wf-block" style="background:#f2b705;border:4px solid #141210;border-radius:50%;flex:0 0 52px;height:52px;"></div>
+                                </div>
+                                <div class="wf-callout" style="top:58px;left:14px;">1</div>
+                                <div class="wf-callout" style="top:58px;left:50%;transform:translateX(-50%);">2</div>
+                                <div class="wf-callout" style="top:96px;left:62%;transform:translateX(-50%);">3</div>
+                                <div class="wf-callout" style="top:55%;left:50%;transform:translate(-50%,-50%);">4</div>
+                                <div class="wf-callout" style="bottom:52px;left:58px;">5</div>
+                            </div>
+                        </div>
+                        <p class="wireframe-caption">Run screen: TIME, SCORE and MPH plates, the pause tab, the drive pad, and the two action buttons.</p>
+                    </div>
+                    <div class="annotations">
+                        <div class="annotation-item">
+                            <span class="annotation-num">1</span>
+                            <div class="annotation-text">
+                                <h4>TIME and MPH</h4>
+                                <p>Matching plates either side, the same width, so the row reads as one symmetrical dashboard. MPH has a ten-segment bar that runs green to yellow to red.</p>
+                            </div>
+                        </div>
+                        <div class="annotation-item">
+                            <span class="annotation-num">2</span>
+                            <div class="annotation-text">
+                                <h4>SCORE</h4>
+                                <p>A zero-padded six-digit counter, the way old cabinets showed it. All the text is a 5&times;7 bitmap font drawn pixel by pixel, scaled in whole pixels so it stays crisp.</p>
+                            </div>
+                        </div>
+                        <div class="annotation-item">
+                            <span class="annotation-num">3</span>
+                            <div class="annotation-text">
+                                <h4>Pause tab</h4>
+                                <p>Hangs off the bottom of the SCORE plate like a pull tab. It first sat in the top-left corner as a white circle, then inside the score header, before landing here.</p>
+                            </div>
+                        </div>
+                        <div class="annotation-item">
+                            <span class="annotation-num">4</span>
+                            <div class="annotation-text">
+                                <h4>The whole road is the control</h4>
+                                <p>Hold anywhere to drive and slide to steer. A faint ring and dot show where your thumb is.</p>
+                            </div>
+                        </div>
+                        <div class="annotation-item">
+                            <span class="annotation-num">5</span>
+                            <div class="annotation-text">
+                                <h4>Arcade buttons</h4>
+                                <p>Domed caps in a dark bezel that sink when held &mdash; a boot icon for KICK, a cloud for SMOKE, a bolt for NITRO, with an eight-segment nitro gauge above.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Look -->
+            <article class="feed-entry">
+                <p class="feed-date">December 2026</p>
+                <div class="feed-card">
+                    <h2>Finding the Look</h2>
+                    <p>The first build was a neon synthwave sunset, and it looked like every other synthwave game. The direction that stuck was a gritty 90s biker racer instead: a sunny countryside highway, telephone poles and pines, leather jackets and jeans, and chunky pixel art. None of it is a bundled image &mdash; every sprite is drawn in code, pixel by pixel, at load.</p>
+                    <div class="feed-features">
+                        <div class="feed-feature">
+                            <h3>A road drawn in strips</h3>
+                            <p>The highway is a classic pseudo-3D renderer: the road is cut into segments, projected near to far, and batched into seven shapes by colour each frame. Hills hide what's behind them, and roadside sprites are cropped against the crest.</p>
+                        </div>
+                        <div class="feed-feature">
+                            <h3>Pixel art, not pixelated vectors</h3>
+                            <p>The first pass drew vehicles as smooth shapes and pixelated them, which just looked muddy. They're now painted on a true pixel grid with four-step shading and a dark outline, then scaled up without smoothing.</p>
+                        </div>
+                        <div class="feed-feature">
+                            <h3>Cars with depth</h3>
+                            <p>Seen from directly behind, the cars read as flat slabs. Redrawn from slightly above, they have a lit roof, angled pillars, sloped glass with glints, a trunk lid you see the top of, and tail-lights that wrap around the corners.</p>
+                        </div>
+                        <div class="feed-feature">
+                            <h3>No audio files</h3>
+                            <p>The engine note, crashes, whooshes and beeps are synthesized live, with engine pitch following speed. Feedback for clipping a car is the shake, the sound and the haptic &mdash; an early BONK! popup added nothing and was cut.</p>
+                        </div>
+                    </div>
                 </div>
             </article>
 
@@ -154,7 +342,7 @@
                 <p class="feed-date">September 2026</p>
                 <div class="feed-card-plain">
                     <h2>Project Started</h2>
-                    <p>Rasher Race started as a single idea worth chasing: an endless driving game whose traffic is made of other players. The name is a working title. This page exists to track the concept as it gets specific, and it will fill in as the open questions get answered.</p>
+                    <p>Rasher Race started as a single idea worth chasing: an endless driving game whose traffic is made of other players. It spent September as a concept and a list of questions, and was built out in December 2026 &mdash; first as a landscape prototype, then rebuilt portrait-first with the look, controls and multiplayer model it has now.</p>
                 </div>
             </article>
 
@@ -162,7 +350,7 @@
 
         <!-- CTA -->
         <section class="project-cta">
-            <h2>More on Rasher Race coming soon</h2>
+            <h2>Rasher Race is in active development</h2>
             <a href="../index.html#projects" class="btn-primary">
                 Back to Projects
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
