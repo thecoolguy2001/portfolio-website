@@ -352,6 +352,7 @@ const modal = document.getElementById('projectModal');
 const modalBody = document.getElementById('modalBody');
 const modalOverlay = document.querySelector('.modal-overlay');
 const modalClose = document.querySelector('.modal-close');
+let lastFocus = null;
 
 // Initialize
 document.addEventListener('DOMContentLoaded', () => {
@@ -453,7 +454,7 @@ function openModal(projectId) {
 
     modalBody.innerHTML = `
         <div class="modal-header">
-            <h2>${project.title}</h2>
+            <h2 id="modalTitle">${project.title}</h2>
             <div class="modal-meta">
                 <span><strong>Role:</strong> ${project.role}</span>
                 <span><strong>Timeline:</strong> ${project.timeline}</span>
@@ -497,22 +498,46 @@ function openModal(projectId) {
         </div>
     `;
 
+    lastFocus = document.activeElement;
     modal.classList.add('active');
     document.body.style.overflow = 'hidden';
+    // The dialog is still visibility:hidden on this frame (it fades in), so
+    // focus it once the browser has started showing it.
+    requestAnimationFrame(() => requestAnimationFrame(() => modalClose.focus()));
 }
 
 // Close modal
 function closeModal() {
     modal.classList.remove('active');
     document.body.style.overflow = '';
+    // Return focus to whatever opened the dialog
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+    lastFocus = null;
 }
 
 // Modal event listeners
 modalOverlay.addEventListener('click', closeModal);
 modalClose.addEventListener('click', closeModal);
 document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal.classList.contains('active')) {
+    if (!modal.classList.contains('active')) return;
+    if (e.key === 'Escape') {
         closeModal();
+        return;
+    }
+    // Keep Tab inside the open dialog
+    if (e.key === 'Tab') {
+        const focusable = [...modal.querySelectorAll('a[href], button, [tabindex]:not([tabindex="-1"])')]
+            .filter(el => el.offsetParent !== null);
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+        }
     }
 });
 
@@ -729,6 +754,17 @@ function initTypingAnimation() {
     let roleIndex = 0;
     let charIndex = 0;
     let isDeleting = false;
+    let timer = null;
+    let paused = false;
+
+    const hero = document.querySelector('.hero');
+    const toggle = document.querySelector('.hero-motion-toggle');
+    const toggleText = toggle && toggle.querySelector('.hmt-text');
+
+    function later(fn, ms) {
+        clearTimeout(timer);
+        timer = setTimeout(fn, ms);
+    }
 
     function setRole() {
         const role = roles[roleIndex];
@@ -780,9 +816,9 @@ function initTypingAnimation() {
                 isDeleting = false;
                 roleIndex = (roleIndex + 1) % roles.length;
                 setRole();
-                setTimeout(type, 500);
+                later(type, 500);
             } else {
-                setTimeout(type, 65);
+                later(type, 65);
             }
         } else {
             charIndex++;
@@ -790,9 +826,9 @@ function initTypingAnimation() {
 
             if (charIndex === role.word.length) {
                 isDeleting = true;
-                setTimeout(type, 2600);
+                later(type, 2600);
             } else {
-                setTimeout(type, 110);
+                later(type, 110);
             }
         }
     }
@@ -800,8 +836,30 @@ function initTypingAnimation() {
     window.addEventListener('resize', measure);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
 
+    // Pausing finishes the current word and freezes everything around it,
+    // so the hero reads as a still composition rather than a half-typed one.
+    function setPaused(value) {
+        paused = value;
+        if (hero) hero.classList.toggle('is-paused', paused);
+        if (toggleText) toggleText.textContent = paused ? 'Play animation' : 'Pause animation';
+        if (paused) {
+            clearTimeout(timer);
+            charIndex = roles[roleIndex].word.length;
+            isDeleting = true;
+            render();
+        } else {
+            later(type, 1200);
+        }
+    }
+
+    if (toggle) toggle.addEventListener('click', () => setPaused(!paused));
+
     setRole();
-    setTimeout(type, 1800);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        setPaused(true);
+    } else {
+        later(type, 1800);
+    }
 }
 
 // Combined parallax (scroll) + subtle 3D tilt (mouse) for hero
