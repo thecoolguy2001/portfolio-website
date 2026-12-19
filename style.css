@@ -923,6 +923,17 @@ button {
     animation: textReveal 1s cubic-bezier(0.25, 0.1, 0.25, 1) 0.8s forwards;
 }
 
+/* Both hero buttons share one size: same border width, same fixed width */
+.hero-cta .btn-primary,
+.hero-cta .btn-secondary {
+    width: 12rem;
+    justify-content: center;
+}
+
+.hero-cta .btn-primary {
+    border: 1px solid transparent;
+}
+
 .btn-primary {
     display: inline-flex;
     align-items: center;
