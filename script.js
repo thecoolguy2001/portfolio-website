@@ -756,51 +756,108 @@ function initSkillTagsAnimation() {
     });
 }
 
-// Typing animation for hero title
+// Typing animation for hero title.
+// Each role has its own type treatment (see .typing-word.is-* in style.css)
+// and a group of background graphics that fill in as the word is typed
+// and clear again as it is deleted.
 function initTypingAnimation() {
-    const typingElement = document.querySelector('.typing-text');
-    if (!typingElement) return;
+    const textEl = document.querySelector('.typing-text');
+    if (!textEl) return;
 
-    const words = ['Designer', 'Developer', 'Engineer'];
-    const classes = ['designer', 'developer', 'engineer'];
-    let wordIndex = 0;
+    const wordEl = textEl.closest('.typing-word');
+    const articleEl = document.querySelector('.typing-article');
+    const box = wordEl.querySelector('.tw-box');
+    const sizeEl = wordEl.querySelector('.tw-size');
+    const dim = wordEl.querySelector('.tw-dim');
+    const dimLabel = wordEl.querySelector('.tw-dim-label');
+
+    const roles = [
+        { word: 'Designer', key: 'designer', article: 'a' },
+        { word: 'Developer', key: 'developer', article: 'a' },
+        { word: 'Engineer', key: 'engineer', article: 'an' }
+    ];
+
+    const scenes = {};
+    document.querySelectorAll('.hs-group').forEach(group => {
+        scenes[group.dataset.word] = [...group.querySelectorAll('.hs-item')]
+            .map(el => ({ el, at: parseFloat(el.dataset.at) || 1 }));
+    });
+
+    let roleIndex = 0;
     let charIndex = 0;
     let isDeleting = false;
 
-    function setGradientClass() {
-        typingElement.classList.remove(...classes);
-        typingElement.classList.add(classes[wordIndex]);
+    function setRole() {
+        const role = roles[roleIndex];
+        wordEl.classList.remove(...roles.map(r => 'is-' + r.key));
+        wordEl.classList.add('is-' + role.key);
+        if (articleEl) articleEl.textContent = role.article;
+    }
+
+    // Fit the selection box and the dimension line to the typed text
+    function measure() {
+        if (!charIndex) return;
+        const x = textEl.offsetLeft;
+        const y = textEl.offsetTop;
+        const w = textEl.offsetWidth;
+        const h = textEl.offsetHeight;
+
+        box.style.left = (x - 6) + 'px';
+        box.style.top = (y - 2) + 'px';
+        box.style.width = (w + 12) + 'px';
+        box.style.height = (h + 2) + 'px';
+        sizeEl.textContent = `${Math.round(w)} × ${Math.round(h)}`;
+
+        dim.style.left = x + 'px';
+        dim.style.top = (y + h - 6) + 'px';
+        dim.style.width = w + 'px';
+        dimLabel.textContent = `${Math.round(w)} PX`;
+    }
+
+    function render() {
+        const role = roles[roleIndex];
+        textEl.textContent = role.word.substring(0, charIndex);
+        wordEl.classList.toggle('has-text', charIndex > 0);
+        measure();
+
+        const progress = charIndex / role.word.length;
+        (scenes[role.key] || []).forEach(({ el, at }) => {
+            el.classList.toggle('on', progress >= at);
+        });
     }
 
     function type() {
-        const currentWord = words[wordIndex];
+        const role = roles[roleIndex];
 
         if (isDeleting) {
             charIndex--;
-            typingElement.textContent = currentWord.substring(0, charIndex);
+            render();
 
             if (charIndex === 0) {
                 isDeleting = false;
-                wordIndex = (wordIndex + 1) % words.length;
-                setGradientClass();
-                setTimeout(type, 400);
+                roleIndex = (roleIndex + 1) % roles.length;
+                setRole();
+                setTimeout(type, 500);
             } else {
-                setTimeout(type, 50);
+                setTimeout(type, 65);
             }
         } else {
             charIndex++;
-            typingElement.textContent = currentWord.substring(0, charIndex);
+            render();
 
-            if (charIndex === currentWord.length) {
+            if (charIndex === role.word.length) {
                 isDeleting = true;
-                setTimeout(type, 2000);
+                setTimeout(type, 2600);
             } else {
-                setTimeout(type, 120);
+                setTimeout(type, 110);
             }
         }
     }
 
-    setGradientClass();
+    window.addEventListener('resize', measure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+
+    setRole();
     setTimeout(type, 1800);
 }
 
