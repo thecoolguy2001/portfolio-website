@@ -133,6 +133,29 @@
     font-weight: 500;
 }
 
+/* Thesis: one paragraph on what the project is arguing */
+.project-thesis {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 56px var(--container-padding) 0;
+}
+
+.project-thesis-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-gray-400);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 14px;
+}
+
+.project-thesis p {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    letter-spacing: -0.005em;
+    color: var(--color-black);
+}
+
 /* At-a-Glance Summary */
 .project-glance {
     max-width: 1000px;
@@ -441,6 +464,14 @@
 
     .project-feed {
         padding: 40px var(--container-padding);
+    }
+
+    .project-thesis {
+        padding-top: 40px;
+    }
+
+    .project-thesis p {
+        font-size: 1.0625rem;
     }
 
     .project-glance {
