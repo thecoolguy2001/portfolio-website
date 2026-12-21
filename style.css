@@ -430,6 +430,14 @@ button {
     line-height: 1.1;
 }
 
+/* Each role uses a different font and size, which would otherwise change
+   the height of this line on every swap and nudge the whole (vertically
+   centred) hero up and down. With no line height of their own, the pieces
+   inside can't grow the line, so it stays the height of the title text. */
+.typing-word > * {
+    line-height: 0;
+}
+
 .typing-text {
     font-weight: 700;
 }

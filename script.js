@@ -773,6 +773,22 @@ function initTypingAnimation() {
         if (articleEl) articleEl.textContent = role.article;
     }
 
+    const metricsCtx = document.createElement('canvas').getContext('2d');
+
+    // How far the role's letters actually reach above and below the
+    // baseline, and where the baseline sits in the text's line box
+    function glyphBounds() {
+        const cs = getComputedStyle(textEl);
+        metricsCtx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+        const m = metricsCtx.measureText(roles[roleIndex].word);
+        if (!m.fontBoundingBoxAscent) return null;
+        return {
+            ascent: m.fontBoundingBoxAscent,
+            top: m.actualBoundingBoxAscent,
+            bottom: m.actualBoundingBoxDescent
+        };
+    }
+
     // Fit the selection box and the dimension line to the typed text
     function measure() {
         if (!charIndex) return;
@@ -781,11 +797,21 @@ function initTypingAnimation() {
         const w = textEl.offsetWidth;
         const h = textEl.offsetHeight;
 
+        // The serif's line box has a lot of empty room above the letters,
+        // so size the box to the glyphs of the whole word instead. Using the
+        // whole word keeps the box's height steady while it is typed.
+        let top = y - 2;
+        let height = h + 2;
+        const g = glyphBounds();
+        if (g) {
+            top = y + g.ascent - g.top - 6;
+            height = g.top + g.bottom + 12;
+        }
         box.style.left = (x - 6) + 'px';
-        box.style.top = (y - 2) + 'px';
+        box.style.top = top + 'px';
         box.style.width = (w + 12) + 'px';
-        box.style.height = (h + 2) + 'px';
-        sizeEl.textContent = `${Math.round(w)} × ${Math.round(h)}`;
+        box.style.height = height + 'px';
+        sizeEl.textContent = `${Math.round(w)} × ${Math.round(height - 12)}`;
 
         dim.style.left = x + 'px';
         dim.style.top = (y + h - 6) + 'px';
