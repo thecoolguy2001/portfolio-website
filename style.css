@@ -438,6 +438,24 @@ button {
     line-height: 0;
 }
 
+/* Phones set the title tighter, so the Designer box needs a little more
+   room to clear the line above. A fixed amount, so the line still holds
+   its height as the roles change. */
+@media (max-width: 760px) {
+    .typing-word {
+        margin-top: 0.32em;
+    }
+}
+
+/* The longest role line ("I'm a <Developer/>") needs about 300px. Below
+   360px that doesn't fit, so the role would drop onto a line of its own
+   for some words and not others; a slightly smaller title keeps it on one. */
+@media (max-width: 359px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+}
+
 .typing-text {
     font-weight: 700;
 }
