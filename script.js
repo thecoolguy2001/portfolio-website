@@ -733,17 +733,24 @@ function initTypingAnimation() {
     if (!textEl) return;
 
     const wordEl = textEl.closest('.typing-word');
-    const articleEl = document.querySelector('.typing-article');
+    const nEl = document.querySelector('.typing-n');
+    const openEl = wordEl.querySelector('.tw-open');
+    const closeEl = wordEl.querySelector('.tw-close');
+    const cursorEl = wordEl.querySelector('.typing-cursor');
     const box = wordEl.querySelector('.tw-box');
     const sizeEl = wordEl.querySelector('.tw-size');
     const dim = wordEl.querySelector('.tw-dim');
     const dimLabel = wordEl.querySelector('.tw-dim-label');
 
+    // Each role is typed as a run of pieces, in order, and deleted in
+    // reverse: Developer's tag brackets and the "n" that turns "a" into
+    // "an" for Engineer are typed like any other letters.
     const roles = [
-        { word: 'Designer', key: 'designer', article: 'a' },
-        { word: 'Developer', key: 'developer', article: 'a' },
-        { word: 'Engineer', key: 'engineer', article: 'an' }
+        { word: 'Designer', key: 'designer', parts: [[textEl, 'Designer']] },
+        { word: 'Developer', key: 'developer', parts: [[openEl, '<'], [textEl, 'Developer'], [closeEl, '/>']] },
+        { word: 'Engineer', key: 'engineer', parts: [[nEl, 'n'], [textEl, 'Engineer']] }
     ];
+    roles.forEach(r => { r.length = r.parts.reduce((n, [, t]) => n + t.length, 0); });
 
     const scenes = {};
     document.querySelectorAll('.hs-group').forEach(group => {
@@ -770,7 +777,6 @@ function initTypingAnimation() {
         const role = roles[roleIndex];
         wordEl.classList.remove(...roles.map(r => 'is-' + r.key));
         wordEl.classList.add('is-' + role.key);
-        if (articleEl) articleEl.textContent = role.article;
     }
 
     const metricsCtx = document.createElement('canvas').getContext('2d');
@@ -791,7 +797,7 @@ function initTypingAnimation() {
 
     // Fit the selection box and the dimension line to the typed text
     function measure() {
-        if (!charIndex) return;
+        if (!textEl.textContent) return;
         const x = textEl.offsetLeft;
         const y = textEl.offsetTop;
         const w = textEl.offsetWidth;
@@ -821,11 +827,21 @@ function initTypingAnimation() {
 
     function render() {
         const role = roles[roleIndex];
-        textEl.textContent = role.word.substring(0, charIndex);
-        wordEl.classList.toggle('has-text', charIndex > 0);
+        let left = charIndex;
+        let cursorAfter = role.parts[0][0];
+        role.parts.forEach(([el, text]) => {
+            const shown = Math.max(0, Math.min(text.length, left));
+            el.textContent = text.substring(0, shown);
+            if (shown) cursorAfter = el;
+            left -= text.length;
+        });
+        // The cursor follows whichever piece is being typed
+        if (cursorAfter.nextSibling !== cursorEl) cursorAfter.after(cursorEl);
+
+        wordEl.classList.toggle('has-text', textEl.textContent.length > 0);
         measure();
 
-        const progress = charIndex / role.word.length;
+        const progress = textEl.textContent.length / role.word.length;
         (scenes[role.key] || []).forEach(({ el, at }) => {
             el.classList.toggle('on', progress >= at);
         });
@@ -850,7 +866,7 @@ function initTypingAnimation() {
             charIndex++;
             render();
 
-            if (charIndex === role.word.length) {
+            if (charIndex === role.length) {
                 isDeleting = true;
                 later(type, 2600);
             } else {
@@ -870,7 +886,7 @@ function initTypingAnimation() {
         if (toggleText) toggleText.textContent = paused ? 'Play animation' : 'Pause animation';
         if (paused) {
             clearTimeout(timer);
-            charIndex = roles[roleIndex].word.length;
+            charIndex = roles[roleIndex].length;
             isDeleting = true;
             render();
         } else {
