@@ -30,8 +30,8 @@
         <section class="project-hero">
             <p class="project-hero-label">Apple TV Game</p>
             <h1 class="project-hero-title">Family Duel</h1>
-            <p class="project-hero-subtitle">A survey showdown for Apple TV: two teams buzz in from either side of the Siri Remote while an animated host runs the game on a 3D studio set.</p>
-            <div class="project-status">Active Development</div>
+            <p class="project-hero-subtitle">A survey showdown for Apple TV: two teams buzz in from either side of the Siri Remote, say their answers into it, and play five rounds on a 3D studio set run by an animated host.</p>
+            <div class="project-status">Preparing for the App Store</div>
         </section>
 
         <!-- Project Image Placeholder -->
@@ -67,14 +67,14 @@
             </div>
             <div class="project-meta-item">
                 <h4>Tools</h4>
-                <p>Swift, SwiftUI, RealityKit, tvOS, Blender, Python, USD, Xcode</p>
+                <p>Swift, SwiftUI, RealityKit, GameKit, tvOS, Blender, Python, USD, Xcode</p>
             </div>
         </div>
 
         <!-- Thesis: draft, to be rewritten in my own words -->
         <section class="project-thesis" aria-labelledby="thesis-heading">
             <h2 id="thesis-heading" class="project-thesis-label">Thesis</h2>
-            <p>Apple TV is the one screen a whole room can see, yet almost nothing on it is built for the whole room to play. Family Duel tests how far a single Siri Remote can go as a party controller: each team takes one side of the clickpad as its buzzer, so one remote runs a head-to-head game with nothing extra to buy. Designing for the couch has mostly meant cutting back. Seen from across a room, a full broadcast graphics package looked busier, not more polished, so it came down to plain white type and one gold accent, with the animated host carrying the energy instead.</p>
+            <p>Apple TV is the one screen a whole room can see, yet almost nothing on it is built for the whole room to play. Family Duel tests how far a single Siri Remote can go as a party controller: each team takes one side of the clickpad as its buzzer, so one remote runs a head-to-head game with nothing extra to buy. The same remote takes the answers too: players say them out loud, and the game has to work out what they meant. Designing for the couch has mostly meant cutting back. Seen from across a room, a full broadcast graphics package looked busier, not more polished, so the menu came down to plain white type and one gold accent, and the round keeps only the graphics the game needs, with the set, the host and the crowd carrying the energy instead.</p>
         </section>
 
         <!-- Feed -->
@@ -85,11 +85,11 @@
             </div>
             <div class="glance-item">
                 <h4>Solution</h4>
-                <p>Each team takes one side of the remote's clickpad as its buzzer, while an animated host runs the board on a 3D studio set the whole room can follow.</p>
+                <p>Each team takes one side of the remote's clickpad as its buzzer and says its answers into the remote, while an animated host runs the board on a 3D studio set the whole room can follow.</p>
             </div>
             <div class="glance-item">
                 <h4>Status</h4>
-                <p>In active development. The 3D studio, the host and the animated start screen run on Apple TV; the round flow works as a 2D prototype.</p>
+                <p>The full game plays on Apple TV: five rounds and a speed round on the 3D stage, local or online between two TVs. The App Store screenshots are made and launch prep is under way.</p>
             </div>
         </div>
 
@@ -100,7 +100,179 @@
                 <p class="feed-date">In Progress</p>
                 <div class="feed-card">
                     <h2>Where It Stands</h2>
-                    <p>The studio, the host and the start screen are running on Apple TV. The full round (face-off, board, strikes, steal and scoring) plays end to end as a 2D prototype, with answers revealed by hand. Next up: matching typed and spoken answers against the survey, team setup with avatars, the host's voice, buzzing from the remote, and moving the round onto the 3D stage.</p>
+                    <p>Everything planned for version one is in except the host's voice, which was built and then taken out. A game runs from the start screen through team setup, five rounds on the 3D stage, the speed round and a champions' screen, with the winning score posted to a Game Center leaderboard. Two Apple TVs can also play each other online. The App Store screenshots, header and icon are done, and the remaining work is release prep.</p>
+                </div>
+            </article>
+
+            <!-- App Store -->
+            <article class="feed-entry">
+                <p class="feed-date">December 2026</p>
+                <div class="feed-card">
+                    <h2>Getting Ready for the App Store</h2>
+                    <p>With the game playable end to end, the last week went into how it shows up in the store.</p>
+                    <div class="feed-features">
+                        <div class="feed-feature">
+                            <h3>Eight captioned screenshots</h3>
+                            <p>Each one is a real frame from the game on a TV, with a short caption in the game's own type, plus a product page header and a search card that keep the key art inside Apple's safe areas.</p>
+                        </div>
+                        <div class="feed-feature">
+                            <h3>An icon with depth</h3>
+                            <p>The app icon and top shelf image are the DUEL wordmark on studio blue, split into three parallax layers (backdrop, wordmark and gold blade) and drawn from a script with the same cut as the menu logo.</p>
+                        </div>
+                        <div class="feed-feature">
+                            <h3>Store settings</h3>
+                            <p>Display name, the Games category and the export-compliance answers are set, so the build is ready to submit.</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Performance -->
+            <article class="feed-entry">
+                <p class="feed-date">December 2026</p>
+                <div class="feed-card">
+                    <h2>Holding 60 fps on a TV Box</h2>
+                    <p>Measured on an Apple TV, the start screen was drawing at about 14 frames per second. The cause was lighting the whole set live: every surface ran the full lighting calculation for every light, with shadows on top. Getting to a steady 60 took several passes, and one wrong turn.</p>
+                    <div class="feed-features">
+                        <div class="feed-feature">
+                            <h3>Baking the light in</h3>
+                            <p>The set's lighting is now worked out ahead of time in Blender and painted into its textures, so the Apple TV draws the set without lighting it. Only three live lights remain, and they only light the people.</p>
+                        </div>
+                        <div class="feed-feature">
+                            <h3>A bake that was reverted</h3>
+                            <p>The first baked set looked worse than the live one: blurrier, with speckled grain. It was rolled back to live lighting for a day, then baked again properly, with twice the detail on what the camera looks at, patterns sampled straight from the materials, and the grain filtered out.</p>
+                        </div>
+                        <div class="feed-feature">
+                            <h3>Drawing only what's in shot</h3>
+                            <p>The audience is built in twelve wedges, and only the ones in shot, or about to be, are switched on. The host and players are skipped in shots of the crowd, and back rows use fewer triangles.</p>
+                        </div>
+                        <div class="feed-feature">
+                            <h3>Sharp where it counts</h3>
+                            <p>The 3D scene renders at 1080p while the on-screen text stays at 4K. If the frame rate dips, the 3D picture shrinks for a few frames to let the graphics chip recover.</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Answers -->
+            <article class="feed-entry">
+                <p class="feed-date">December 2026</p>
+                <div class="feed-card">
+                    <h2>Answers You Say Out Loud</h2>
+                    <p>The first stage builds had no real answer input: an operator pressed a number to flip an answer. Now the team in control holds the Siri Remote and says its answer, and the game decides which survey answer, if any, they meant.</p>
+                    <div class="feed-features">
+                        <div class="feed-feature">
+                            <h3>Forgiving, not gullible</h3>
+                            <p>The matcher accepts what speech-to-text and people actually produce: plurals, small misspellings, other word forms, whole sentences and everyday synonyms ("a cop" for police officer). It refuses lookalike short words, so "coat" never counts as "cat".</p>
+                        </div>
+                        <div class="feed-feature">
+                            <h3>Thousands of ways to say it</h3>
+                            <p>The question bank grew from 20 to 216 questions. Their 1,275 answers carry 35,296 other wordings between them, and unit tests check that every wording finds its own answer and never a neighbour.</p>
+                        </div>
+                        <div class="feed-feature">
+                            <h3>Fair calls</h3>
+                            <p>Naming an answer that's already on the board says so instead of costing a strike. A misheard answer can be overruled with one press, and a hidden ten-second clock turns silence into a strike.</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Stage -->
+            <article class="feed-entry">
+                <p class="feed-date">December 2026</p>
+                <div class="feed-card">
+                    <h2>Playing on the Stage</h2>
+                    <p>The round moved from the 2D prototype onto the 3D set. Answers flip over on the studio's board, scores light up on the podium screens, and a break before each round shows the crowd while the round number comes up on the board. There are five rounds, and the last one counts double.</p>
+                    <div class="feed-features">
+                        <div class="feed-feature">
+                            <h3>Buzzing from the remote</h3>
+                            <p>The first left or right press on the remote takes the face-off, and the host turns to the team that buzzed. A different player steps up for each face-off and brings a palm down on their own buzzer.</p>
+                        </div>
+                        <div class="feed-feature">
+                            <h3>Graphics back, but slim</h3>
+                            <p>Once the round was on the set, the game needed to show the question, whose turn it is and the points at stake. They came back as a slim lower third and a few slanted plates cut from the logo's blade, in studio blue, team blue and red, and gold.</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Teams & Crowd -->
+            <article class="feed-entry">
+                <p class="feed-date">December 2026</p>
+                <div class="feed-card">
+                    <h2>Teams, Players and a Crowd</h2>
+                    <p>Team setup happens on the stage itself, with the camera aimed at the podiums.</p>
+                    <div class="feed-features">
+                        <div class="feed-feature">
+                            <h3>Sixteen characters</h3>
+                            <p>Each team names itself and adds one to five players, each with a name, one of sixteen original characters and a shirt colour. Characters step up behind the podium as they're chosen, and each has their own stance, cheer and groan.</p>
+                        </div>
+                        <div class="feed-feature">
+                            <h3>A full house</h3>
+                            <p>The studio has a raked audience of modelled people with their own faces, outfits and hair. It's cast four times over and reshuffled every game, so different people fill the seats. The crowd claps and cheers between plays and sits still while a team is answering.</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Speed Round -->
+            <article class="feed-entry">
+                <p class="feed-date">December 2026</p>
+                <div class="feed-card">
+                    <h2>The Speed Round</h2>
+                    <p>The bonus round planned in scoping is now how every game ends. After the last round, the result plays on the set and the winning family can go on to the speed round.</p>
+                    <div class="feed-features">
+                        <div class="feed-feature">
+                            <h3>Two players, one clock</h3>
+                            <p>Two of the winning team's players, picked at random, answer the same five questions beside the host: 40 seconds for the first, 45 for the second. Answers are spoken into the remote, as in the rounds.</p>
+                        </div>
+                        <div class="feed-feature">
+                            <h3>The board decides</h3>
+                            <p>The board then flips each answer by itself, matched to the survey, with one overrule per answer. Together the two players are aiming for 200 points.</p>
+                        </div>
+                        <div class="feed-feature">
+                            <h3>A score worth keeping</h3>
+                            <p>The champions' screen shows the winning family's total, game plus speed round, and posts it to an all-time Game Center leaderboard.</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Online -->
+            <article class="feed-entry">
+                <p class="feed-date">December 2026</p>
+                <div class="feed-card">
+                    <h2>Two TVs, Online</h2>
+                    <p>Families in different homes can play each other through Game Center, one team per Apple TV.</p>
+                    <div class="feed-features">
+                        <div class="feed-feature">
+                            <h3>One TV runs the rules</h3>
+                            <p>One TV hosts: it applies every action and sends the game's state to the other, which only sends its own team's actions back. Each TV sets up and plays only its own podium.</p>
+                        </div>
+                        <div class="feed-feature">
+                            <h3>Tested by playing itself</h3>
+                            <p>A debug self-test plays a complete online game between two copies of the game inside one app and runs 54 checks along the way.</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Sound -->
+            <article class="feed-entry">
+                <p class="feed-date">December 2026</p>
+                <div class="feed-card">
+                    <h2>Music, and a Voice That Was Cut</h2>
+                    <p>Every piece of music and every sound effect, from the theme to the buzzers, reveal dings, strike and applause, is synthesized by a Python script, with no samples. The host's voice took longer.</p>
+                    <div class="feed-features">
+                        <div class="feed-feature">
+                            <h3>Two voices tried</h3>
+                            <p>He first spoke with the system's text-to-speech, then with 815 lines pre-recorded with an open-source neural voice, covering every question, answer and points call.</p>
+                        </div>
+                        <div class="feed-feature">
+                            <h3>Then none</h3>
+                            <p>The voice was taken out of version one. The host still gestures and moves his mouth while a question comes up, and the music and effects carry the show.</p>
+                        </div>
+                    </div>
                 </div>
             </article>
 
@@ -109,7 +281,7 @@
                 <p class="feed-date">December 2026</p>
                 <div class="feed-card">
                     <h2>Less on Screen</h2>
-                    <p>The first menu over the 3D set was a full broadcast graphics package: slanted panels with gold metal bezels, an extruded logo, a scrolling ticker and an ON AIR badge. On a TV it was too much, with every element fighting the set behind it for attention. It was cut back to white type, one gold accent and nothing else. Buttons are plain text that turn into a gold pill when focused, and the stage now does the work of looking like a show.</p>
+                    <p>The first menu over the 3D set was a full broadcast graphics package: slanted panels with gold metal bezels, an extruded logo, a scrolling ticker and an ON AIR badge. On a TV it was too much, with every element fighting the set behind it for attention. It was cut back to white type, one gold accent and nothing else. Buttons are plain text that turn into a gold pill when focused, and the stage now does the work of looking like a show. The menu stayed that way; the in-game graphics later came back in a slimmer form (see Playing on the Stage).</p>
                 </div>
             </article>
 
@@ -131,6 +303,10 @@
                         <div class="feed-feature">
                             <h3>Rigged to perform</h3>
                             <p>A full skeleton with blinking eyelids and a jaw for talking, and six clips: idle, wave, celebrate, groan, talk and present. All of them sit on one timeline that the app slices into separate animations.</p>
+                        </div>
+                        <div class="feed-feature">
+                            <h3>A real mouth</h3>
+                            <p>The first mouth was shapes laid on the face, and it sank through the chin when he talked. The head now has a real opening with lips, teeth and a tongue inside, posed by twelve lip bones and the jaw through vowel and consonant shapes.</p>
                         </div>
                         <div class="feed-feature">
                             <h3>Light enough for a TV box</h3>
@@ -180,7 +356,7 @@
                         </div>
                         <div class="decision-card">
                             <h4>Controllers as an option</h4>
-                            <p>Game controllers can stand in as buzzers for households that have them, but the game never requires them.</p>
+                            <p>Game controllers were planned as optional buzzers for households that have them. Version one ships with the remote alone.</p>
                         </div>
                         <div class="decision-card">
                             <h4>The phone app moves to 1.1</h4>
@@ -207,7 +383,7 @@
                         </div>
                         <div class="decision-card">
                             <h4>A host with a voice</h4>
-                            <p>An animated host on a 3D stage reads the questions and reacts to answers in a synthesized voice.</p>
+                            <p>An animated host on a 3D stage reads the questions and reacts to answers in a synthesized voice. (The voice was later cut; see Music, and a Voice That Was Cut.)</p>
                         </div>
                         <div class="decision-card">
                             <h4>A bonus round</h4>
@@ -360,7 +536,7 @@
 
         <!-- CTA -->
         <section class="project-cta">
-            <h2>Family Duel is in active development</h2>
+            <h2>Family Duel is preparing for the App Store</h2>
             <a href="../index.html#projects" class="btn-primary">
                 Back to Projects
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>

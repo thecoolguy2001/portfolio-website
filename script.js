@@ -126,10 +126,10 @@ const projectData = {
         timeline: "April 2026 → Present",
         tools: "Swift, SwiftUI, RealityKit, tvOS, Blender, Python, USD, Xcode",
         page: "projects/familyduel.html",
-        summary: "Family Duel is a survey showdown for Apple TV. Two teams face off on the big screen, buzzing in from either side of the Siri Remote, while an animated host runs the game on a 3D studio set: reading the questions, revealing the board and reacting to every answer.",
+        summary: "Family Duel is a survey showdown for Apple TV. Two teams face off on the big screen, buzzing in from either side of the Siri Remote and saying their answers into it, across five rounds and a speed round on a 3D studio set with an animated host, a live crowd and online play through Game Center.",
         problem: "Apple TV has almost no local multiplayer party games built for a room full of people, and the single Siri Remote makes head-to-head competition awkward: there's no obvious way to give two teams their own buzzer.",
-        solution: "The remote lies flat between the teams and each side of the clickpad is a buzzer, so nobody installs anything to play. The TV runs the show on a 3D set built and textured entirely from Python scripts in Blender and rendered live with RealityKit, hosted by a rigged cartoon character who blinks, talks and gestures.",
-        learned: "Family Duel is teaching me to design for the couch: building a whole 3D studio and character from code, and learning that on a TV, less on-screen graphics reads as more polished. A full broadcast graphics package was cut back to plain white type and one gold accent."
+        solution: "The remote lies flat between the teams and each side of the clickpad is a buzzer, so nobody installs anything to play. Spoken answers are matched to the survey across 35,000 ways of saying them. The TV runs the show on a 3D set built and textured entirely from Python scripts in Blender and rendered with RealityKit at 60 fps, hosted by a rigged cartoon character who blinks, gestures and reacts.",
+        learned: "Family Duel taught me to design for the couch: on a TV, less on-screen graphics reads as more polished, and a TV box has a tight budget. Building the whole studio, cast and crowd from code made it possible to keep rebuilding them, lighter and sharper, until the game held 60 frames per second."
     },
     rasherrace: {
         title: "Rasher Race",
