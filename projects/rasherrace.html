@@ -30,8 +30,8 @@
         <section class="project-hero">
             <p class="project-hero-label">iOS Game</p>
             <h1 class="project-hero-title">Rasher Race</h1>
-            <p class="project-hero-subtitle">An endless retro highway racer for iPhone: cut up traffic on a car or a bike, kick and smoke other riders, and anyone online drops onto your highway at the next entrance.</p>
-            <div class="project-status">Active Development</div>
+            <p class="project-hero-subtitle">An endless retro highway racer for iPhone: cut up traffic on a car or a bike, kick and smoke other riders, and when someone else is riding online, an exit to their highway appears ahead.</p>
+            <div class="project-status completed">Completed</div>
         </section>
 
         <!-- Project Image Placeholder -->
@@ -47,7 +47,7 @@
             </div>
             <div class="project-meta-item">
                 <h4>Timeline</h4>
-                <p>September 2026 to Present</p>
+                <p>September 2026 to December 2026</p>
             </div>
             <div class="project-meta-item">
                 <h4>Team</h4>
@@ -55,14 +55,14 @@
             </div>
             <div class="project-meta-item">
                 <h4>Tools</h4>
-                <p>Swift, SpriteKit, SwiftUI, GameKit, AVAudioEngine, Core Motion, Xcode</p>
+                <p>Swift, SpriteKit, SwiftUI, GameKit, StoreKit, AVAudioEngine, Core Motion, Xcode</p>
             </div>
         </div>
 
         <!-- Thesis: draft, to be rewritten in my own words -->
         <section class="project-thesis" aria-labelledby="thesis-heading">
             <h2 id="thesis-heading" class="project-thesis-label">Thesis</h2>
-            <p>Mobile driving games tend to be either solo endless runners or heavy racing sims, with almost nothing social and low-commitment in between. Rasher Race is built so the gap between opening the app and racing other people is zero: tap RIDE and you're on the highway, and anyone else online merges in at the next entrance. No lobby, no countdown, no matchmaking. Keeping that promise has meant cutting features that contradict it, including a lobby and AI riders, so everyone else on the road is either a real player or traffic.</p>
+            <p>Mobile driving games tend to be either solo endless runners or heavy racing sims, with almost nothing social and low-commitment in between. Rasher Race is built so the gap between opening the app and racing other people is zero: tap RIDE and you're on the highway, and when someone else is out there, an exit to their highway comes up ahead. No lobby, no countdown, no matchmaking. Keeping that promise has meant cutting features that contradict it, including a lobby and AI riders, so everyone else on the road is either a real player or traffic.</p>
         </section>
 
         <!-- Feed -->
@@ -73,22 +73,122 @@
             </div>
             <div class="glance-item">
                 <h4>Solution</h4>
-                <p>A portrait, one-thumb highway racer where you start riding the instant you tap RIDE, and anyone else online is merged onto your highway at the next entrance &mdash; no lobby, no countdown, no waiting for a match.</p>
+                <p>A portrait, one-thumb highway racer where you start riding the instant you tap RIDE, and when another rider is online, an exit to their highway appears ahead &mdash; no lobby, no countdown, no waiting for a match.</p>
             </div>
             <div class="glance-item">
                 <h4>Status</h4>
-                <p>Playable on iPhone. Solo rides work end to end; drop-in Game Center multiplayer is built and waiting on testing across real devices.</p>
+                <p>Completed and submitted to the App Store: free to play, with a one-time Remove Ads purchase and a Game Center leaderboard.</p>
             </div>
         </div>
 
         <div class="project-feed">
 
-            <!-- In Progress -->
+            <!-- Completed -->
             <article class="feed-entry">
-                <p class="feed-date">In Progress</p>
+                <p class="feed-date">December 2026</p>
                 <div class="feed-card">
-                    <h2>Where It Stands</h2>
-                    <p>The concept from September is now a game. Everything on screen &mdash; the road, the traffic, the riders, the HUD, the sound &mdash; is generated in code, and a solo ride plays start to finish on iPhone. What's left is the part a simulator can't prove: putting two to eight real phones on the same highway through Game Center, followed by the App Store Connect setup, the leaderboard, and an art pass on the trucks and buses to match the cars.</p>
+                    <h2>Completed</h2>
+                    <p>Rasher Race is finished and submitted to the App Store. Solo and online rides play end to end, with nine rides to unlock, six kinds of scenery along the highway and a global leaderboard. It's free to play with occasional ads between rides, and a one-time $4.99 purchase turns them off. Everything on screen and everything you hear is still generated in code.</p>
+                </div>
+            </article>
+
+            <!-- Shipping -->
+            <article class="feed-entry">
+                <p class="feed-date">December 2026</p>
+                <div class="feed-card">
+                    <h2>Getting It Into the Store</h2>
+                    <p>The last stretch was everything a game needs before strangers can download it.</p>
+                    <div class="feed-features">
+                        <div class="feed-feature">
+                            <h3>Ads that stay out of the way</h3>
+                            <p>A full-screen ad can appear between rides, never during one: at most every third ride end, never two within two minutes, and none for a new player's first ten rides. Every ad request is non-personalized, so there is no tracking prompt and no consent form.</p>
+                        </div>
+                        <div class="feed-feature">
+                            <h3>One purchase</h3>
+                            <p>Remove Ads is a one-time $4.99 purchase in the garage, with Restore Purchases beside it.</p>
+                        </div>
+                        <div class="feed-feature">
+                            <h3>Store art from the game itself</h3>
+                            <p>The app icon is drawn from the game's own pixel art. The screenshots are real captures framed by a script, with captions set in the game's 5&times;7 pixel font, matched to its shading, outline and shadow.</p>
+                        </div>
+                        <div class="feed-feature">
+                            <h3>Wider screens</h3>
+                            <p>On wide windows the game shows more roadside instead of blowing up the road and the ride, with the logo and menus capped at a sensible size and no fixed screen sizes anywhere.</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Exits -->
+            <article class="feed-entry">
+                <p class="feed-date">December 2026</p>
+                <div class="feed-card">
+                    <h2>Joining Through an Exit</h2>
+                    <p>Moving players onto someone else's highway at the next entrance, with a countdown on the ramp, worked, but it stopped your ride to do it. Two replacements were tried. The first dropped you straight into the other ride with a dissolve, and was reverted the same day. The one that stuck is an exit.</p>
+                    <div class="feed-features">
+                        <div class="feed-feature">
+                            <h3>JOIN RIDE</h3>
+                            <p>When an older ride is found, a JOIN RIDE exit comes up ahead. Taking it is optional: miss it and another one appears later. You keep your speed, score and time, with no countdown.</p>
+                        </div>
+                        <div class="feed-feature">
+                            <h3>A swap you can't see</h3>
+                            <p>The exit is one short connector road, about six seconds long, shaped the same on both highways. It peels off behind the treeline, and the switch to the other highway happens out there, with the stripes lined up and the engine and music carrying straight on.</p>
+                        </div>
+                        <div class="feed-feature">
+                            <h3>No hitch</h3>
+                            <p>Each highway used to draw every sprite again when it loaded, which froze the game for about 650&nbsp;ms. All highways now share one set of drawn sprites, and the new highway loads in the same view.</p>
+                        </div>
+                        <div class="feed-feature">
+                            <h3>Landing near people</h3>
+                            <p>The arrival ramp is built right beside the other riders, merging just behind them, and a line on the HUD shows the nearest rider and how far ahead or behind they are. Each update carries its send time, so other riders are drawn where they are now, not where they were when the message left their phone.</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Scenery -->
+            <article class="feed-entry">
+                <p class="feed-date">December 2026</p>
+                <div class="feed-card">
+                    <h2>A Highway That Changes</h2>
+                    <p>An endless road needs somewhere new to go. Every ride starts in the forest, and every two or three checkpoints the land changes, with the sky, haze and backdrop fading across.</p>
+                    <div class="feed-features">
+                        <div class="feed-feature">
+                            <h3>Six lands</h3>
+                            <p>Forest, desert with cacti and mesas, snow with drifts and capped peaks, a beach coast with palms and sails on the horizon, autumn woods, and a city of blocks, streetlights and skyline. After the forest they come in a random order.</p>
+                        </div>
+                        <div class="feed-feature">
+                            <h3>Things to cross</h3>
+                            <p>Suspension and steel truss bridges over rivers, canyons and frozen lakes, overpasses, and stretches of steel guardrail that throw sparks when you scrape along them.</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Rides -->
+            <article class="feed-entry">
+                <p class="feed-date">December 2026</p>
+                <div class="feed-card">
+                    <h2>Rides, Wrecks and a Mirror</h2>
+                    <p>Playing the game on a phone changed a few of the rules decided earlier in the month.</p>
+                    <div class="feed-features">
+                        <div class="feed-feature">
+                            <h3>One wreck ends the ride</h3>
+                            <p>Crashing used to cost time. Now one wreck is the end: rear-end traffic too fast or leave the road and hit a pole, tree or rock, and bikes throw their rider while cars crumple and smoke. Online, a wrecked rider can REJOIN their friends' highway from the results screen.</p>
+                        </div>
+                        <div class="feed-feature">
+                            <h3>Nine rides</h3>
+                            <p>Five cars and four bikes, including a supercharged widebody, a super-SUV and a rental e-scooter whose rider has no helmet. Two are open from the start and the rest unlock as your lifetime miles climb, up to 40 miles.</p>
+                        </div>
+                        <div class="feed-feature">
+                            <h3>A rear-view mirror</h3>
+                            <p>A detailed mirror shows the road behind, with headlights and glare, and flashes when someone sits in your smoke.</p>
+                        </div>
+                        <div class="feed-feature">
+                            <h3>Traffic that reacts</h3>
+                            <p>Traffic swerves or queues around wrecks. A kick shoves a car by its weight, so bikes fly and trucks barely move, and now and then traffic fights back with a kick or a smoke screen of its own.</p>
+                        </div>
+                    </div>
                 </div>
             </article>
 
@@ -105,7 +205,7 @@
                         </div>
                         <div class="feed-feature">
                             <h3>The oldest ride wins</h3>
-                            <p>When two rides connect, whichever started first keeps its highway. Everyone else is moved onto it at the next entrance ahead of its owner, keeping their score, time and nitro, and gets a short 3-2-1 on the ramp before merging in.</p>
+                            <p>When two rides connect, whichever started first keeps its highway, and everyone else is offered a way onto it. At first that meant a move to the next entrance and a short 3-2-1 on the ramp; it's now an exit you take at speed (see Joining Through an Exit).</p>
                         </div>
                         <div class="feed-feature">
                             <h3>The owner keeps the door open</h3>
@@ -113,7 +213,7 @@
                         </div>
                         <div class="feed-feature">
                             <h3>Only real riders</h3>
-                            <p>There are no AI riders. The only other drivers are CPU traffic; every bike or car you can kick or smoke out is a real person. Matchmaking keeps searching for the whole ride, so someone can always show up late at the next entrance.</p>
+                            <p>There are no AI riders. The only other drivers are CPU traffic; every bike or car you can kick or smoke out is a real person. Matchmaking keeps searching for the whole ride, so someone can always show up late.</p>
                         </div>
                     </div>
                 </div>
@@ -145,8 +245,8 @@
                             <p>Traffic is solid: clip it and you're shoved, rear-end it and you're stopped, hit it hard on a bike and you're off. Bikes can kick a rider alongside them into a sideways swerve; cars can drop a smoke screen that whites out the screen of whoever is tailing them.</p>
                         </div>
                         <div class="decision-card">
-                            <h4>How does a run end? The clock.</h4>
-                            <p>You start with 70 seconds and checkpoints every 3&nbsp;km add time back, a little less each one. Crashing costs time rather than the run, so a bad moment hurts without ending things.</p>
+                            <h4>How does a run end? The clock, or a wreck.</h4>
+                            <p>You start with 70 seconds and checkpoints every 3&nbsp;km add time back, a little less each one. At first crashing only cost time; later one wreck became the end of the ride (see Rides, Wrecks and a Mirror).</p>
                         </div>
                         <div class="decision-card">
                             <h4>How many players? Up to eight.</h4>
@@ -164,8 +264,8 @@
                     <p>The first control scheme was four on-screen pads &mdash; left, right, gas, brake &mdash; and it was the wrong game for a phone held in one hand. It became a single gesture: hold anywhere to drive, slide your thumb left or right to steer, let go and the bike eases down to a slow cruise instead of stopping. Steering is relative to where your thumb landed, and the anchor trails your thumb past full lock, so reversing direction responds instantly.</p>
                     <div class="feed-features">
                         <div class="feed-feature">
-                            <h3>Six rides</h3>
-                            <p>Three cars and three bikes, each with its own top speed, acceleration, handling and toughness, in eight paints. Bikes split lanes and kick; cars survive bumps and smoke.</p>
+                            <h3>Six rides, then nine</h3>
+                            <p>It started with three cars and three bikes, each with its own top speed, acceleration, handling and toughness, in eight paints. Bikes split lanes and kick; cars survive bumps and smoke. Three more were added later.</p>
                         </div>
                         <div class="feed-feature">
                             <h3>Corner buttons only</h3>
@@ -357,7 +457,7 @@
 
         <!-- CTA -->
         <section class="project-cta">
-            <h2>Rasher Race is in active development</h2>
+            <h2>Rasher Race is complete</h2>
             <a href="../index.html#projects" class="btn-primary">
                 Back to Projects
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
