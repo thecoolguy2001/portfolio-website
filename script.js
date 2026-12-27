@@ -299,7 +299,7 @@ const projectData = {
         title: "AR Filter Games",
         subtitle: "AR Design",
         role: "UI/UX Designer / Web Developer",
-        timeline: "June 16, 2025 → September 26, 2025",
+        timeline: "December 2026 → Present",
         tools: "AR, Effect House, Figma, VR",
         link: "http://amazeweb.shop",
         page: "projects/arfilter.html",
