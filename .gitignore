@@ -4,3 +4,6 @@
 # Flipper app source trees — their own git repos, kept out of the portfolio repo
 flipper-motion-lab/
 flipper-wifi-radio/
+
+# LE hardware (CAD, STLs, renders): kept out of the website repo
+le/
