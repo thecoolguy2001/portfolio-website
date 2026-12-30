@@ -303,9 +303,9 @@ const projectData = {
         tools: "AR, Effect House, Figma, VR",
         link: "http://amazeweb.shop",
         page: "projects/arfilter.html",
-        summary: "The Amaze Games AR Filter TikTok series is a collection of interactive TikTok game filters built using Effect House. These augmented reality (AR) games are designed to engage users with fast, reflex-based challenges that blend nostalgia, humor, and social competitiveness.",
+        summary: "The Amaze Games AR Filter TikTok series is a collection of interactive TikTok game filters built using Effect House. These augmented reality (AR) games are designed to engage users with fast, reflex-based challenges that blend nostalgia, humor, and social competitiveness. The newest, Field Goal AR, stands a set of goal posts in your real space and scores every made kick by its distance.",
         problem: "Most TikTok filters are either purely visual or static. Users engage with them briefly but rarely return. There's a missed opportunity to turn filters into repeatable micro games.",
-        solution: "The solution was to use Effect House to develop a series of AR game filters. These include fast-tap challenges, reflex timers, face gesture games, and playful mini-games.",
+        solution: "The solution was to use Effect House to develop a series of AR game filters. These include fast-tap challenges, reflex timers, face gesture games, and playful mini-games. Field Goal AR moves the series off the face and into the room: aim with the phone, flick for power, and shrink the posts for a longer, harder kick.",
         learned: "This project taught me how to design for micro interactions games that are instantly understandable, visually rewarding, and optimized for viral spread."
     },
     le: {

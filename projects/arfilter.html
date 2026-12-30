@@ -30,16 +30,26 @@
         <section class="project-hero">
             <p class="project-hero-label">AR Design</p>
             <h1 class="project-hero-title">AR Filter Games</h1>
-            <p class="project-hero-subtitle">Interactive TikTok game filters built using Effect House, designed to engage users with fast, reflex-based challenges.</p>
+            <p class="project-hero-subtitle">Interactive TikTok game filters built using Effect House, from quick face-gesture challenges to a field goal you kick across your own room.</p>
             <div class="project-status">Active Development</div>
         </section>
 
         <!-- Project Image Placeholder -->
         <div class="project-image">
-            <div class="project-image-placeholder" style="background: linear-gradient(135deg, #00d2ff 0%, #928DAB 100%);">
-                AR Filter Games
-            </div>
+            <video class="project-hero-video" autoplay muted loop playsinline disablePictureInPicture poster="../project images/FieldGoal.png">
+                <source src="../project images/FieldGoalVideo.mov" type="video/quicktime">
+                <source src="../project images/FieldGoalVideo.mov" type="video/mp4">
+            </video>
         </div>
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const video = document.querySelector('.project-hero-video');
+                if (video) {
+                    video.muted = true;
+                    video.play().catch(() => {});
+                }
+            });
+        </script>
 
         <!-- Meta -->
         <div class="project-meta">
@@ -64,7 +74,7 @@
         <!-- Thesis: draft, to be rewritten in my own words -->
         <section class="project-thesis" aria-labelledby="thesis-heading">
             <h2 id="thesis-heading" class="project-thesis-label">Thesis</h2>
-            <p>Most filters get looked at once and forgotten, because there's nothing to do in them. AR Filter Games tests whether giving a filter a goal, like a timer, a target or a score to beat, is enough to make people come back. The constraint is time: the rules have to be clear in the first second with no instructions, so every game is built around a single action a face or a tap can perform, with the reward showing up on screen immediately.</p>
+            <p>Most filters get looked at once and forgotten, because there's nothing to do in them. AR Filter Games tests whether giving a filter a goal, like a timer, a target or a score to beat, is enough to make people come back. The constraint is time: the rules have to be clear in the first second with no instructions, so every game is built around a single action a face, a tap or a flick can perform, with the reward showing up on screen immediately.</p>
         </section>
 
         <!-- Feed -->
@@ -75,15 +85,85 @@
             </div>
             <div class="glance-item">
                 <h4>Solution</h4>
-                <p>A series of AR game filters built in Effect House: fast-tap challenges, reflex timers, and face-gesture games.</p>
+                <p>A series of AR game filters built in Effect House: fast-tap challenges, reflex timers, face-gesture games, and now a field goal game played in the room around you.</p>
             </div>
             <div class="glance-item">
                 <h4>Outcome</h4>
-                <p>Shipped and live on TikTok.</p>
+                <p>The earlier filters shipped and are live on TikTok. The newest, Field Goal AR, is playable in Effect House, with phone testing next.</p>
             </div>
         </div>
 
         <div class="project-feed">
+
+            <!-- Field Goal AR -->
+            <article class="feed-entry">
+                <p class="feed-date">December 2026</p>
+                <div class="feed-card">
+                    <h2>Field Goal AR: Kick From Where You Stand</h2>
+                    <p>The newest filter leaves the face behind and uses the room. You stand a set of goal posts on the ground in front of you, line up the kick by moving your phone, and flick a football through the uprights. You get five kicks, and every one you make is worth its distance in yards.</p>
+                    <div class="feed-shots">
+                        <figure>
+                            <img src="../project images/FieldGoal-size.jpg" alt="Goal posts standing on a paved path with a metal slider set to 73 percent and 40 yards" width="540" height="960" loading="lazy" decoding="async">
+                            <figcaption>Size and place</figcaption>
+                        </figure>
+                        <figure>
+                            <img src="../project images/FieldGoal-aim.jpg" alt="A leather football waiting at the bottom of the screen with the goal posts ahead" width="540" height="960" loading="lazy" decoding="async">
+                            <figcaption>Aim with the phone</figcaption>
+                        </figure>
+                        <figure>
+                            <img src="../project images/FieldGoal-good.jpg" alt="Gold lettering reading It’s Good, plus 40, over the goal posts" width="540" height="960" loading="lazy" decoding="async">
+                            <figcaption>Flick it through</figcaption>
+                        </figure>
+                        <figure>
+                            <img src="../project images/FieldGoal-final.jpg" alt="A wood-framed chalkboard showing a final score of 160 with 4 of 5 kicks made" width="540" height="960" loading="lazy" decoding="async">
+                            <figcaption>Final score</figcaption>
+                        </figure>
+                    </div>
+
+                    <div class="feed-features">
+                        <div class="feed-feature">
+                            <h3>The phone is the aim</h3>
+                            <p>The ball stays fixed just above the record button, so your thumb always knows where it is. Turning your body and phone lines up the kick.</p>
+                        </div>
+                        <div class="feed-feature">
+                            <h3>The flick is the leg</h3>
+                            <p>Flick speed sets the power and a crooked flick drifts off line. Kicks can fall short, sail wide, or doink off a post.</p>
+                        </div>
+                        <div class="feed-feature">
+                            <h3>Distance is the score</h3>
+                            <p>Full-size posts are one tenth of real size, so a few steps across a room turns into a real football distance.</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Field Goal AR: difficulty and look -->
+            <article class="feed-entry">
+                <p class="feed-date">December 2026</p>
+                <div class="feed-card">
+                    <h2>Difficulty You Can See and Hear</h2>
+                    <p>Not everyone has a big yard to play in, so difficulty couldn't depend on having room to back up. The player sets it by shrinking the goal, and the game answers with more yards and a louder crowd.</p>
+                    <div class="design-decisions">
+                        <div class="decision-card">
+                            <h4>Shrink the posts, stretch the kick</h4>
+                            <p>Drag or pinch to size the goal from 100% down to 40%. From about ten feet away, that takes a made kick from 33 yards to 82 with a much smaller target.</p>
+                        </div>
+                        <div class="decision-card">
+                            <h4>A crowd that gets in your head</h4>
+                            <p>Close kicks get a murmur. The roar starts in the mid-20s, stomping joins at 40 yards, and air horns go off from about 55. It hushes while the ball is in the air.</p>
+                        </div>
+                        <div class="decision-card">
+                            <h4>Built like a 2010 game app</h4>
+                            <p>The first interface was flat dark panels and it had no personality. The redo uses a painted metal scoreboard with bulb numbers, stitched leather signs, and a chalkboard for the final score.</p>
+                        </div>
+                        <div class="decision-card">
+                            <h4>Every miss explains itself</h4>
+                            <p>Wide left, wide right, short, or off the post. The call says what happened and a short tip says what to change on the next kick.</p>
+                        </div>
+                    </div>
+                    <p style="margin-top: 24px;">Field Goal AR is playable in Effect House now. Testing on phones comes next, before it's submitted to TikTok.</p>
+                </div>
+            </article>
 
             <!-- Results -->
             <article class="feed-entry">

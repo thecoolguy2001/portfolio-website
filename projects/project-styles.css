@@ -267,6 +267,38 @@
     font-size: 1.75rem;
 }
 
+/* Phone screenshots in a feed card */
+.feed-shots {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.feed-shots figure {
+    margin: 0;
+}
+
+.feed-shots img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+}
+
+.feed-shots figcaption {
+    margin-top: 8px;
+    font-size: 0.8125rem;
+    color: var(--color-gray-500);
+    text-align: center;
+}
+
+@media (max-width: 640px) {
+    .feed-shots {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
 /* Feed Features Grid */
 .feed-features {
     display: grid;
